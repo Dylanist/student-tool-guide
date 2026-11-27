@@ -6,6 +6,8 @@
 
 Finding a good free tool is harder than it should be. Search results are full of adverts, paid apps and download links that are not safe. This site is a small archive where every tool has been checked first and explained in a sentence or two, so a student can find something useful without needing to know how GitHub works.
 
+![The Student Tool Guide home page](docs/homepage.png)
+
 ## What you will find
 
 - 41 free and open-source tools in 7 categories: Notes, Presentations, Research, Document organisation, AI tools, VPNs and privacy, and Misc repos.
