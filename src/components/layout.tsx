@@ -2,15 +2,21 @@ import { useEffect } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
 import { Separator } from "@/components/ui/separator"
-import { categories } from "@/data"
 import { cn } from "@/lib/utils"
 
 function navClass({ isActive }: { isActive: boolean }) {
   return cn(
-    "rounded-sm text-sm underline-offset-4 hover:underline",
+    "inline-flex min-h-10 items-center rounded-sm text-sm underline-offset-4 hover:underline",
     isActive ? "font-semibold text-foreground underline" : "text-muted-foreground",
   )
 }
+
+const links = [
+  { to: "/", label: "Home", end: true },
+  { to: "/tools", label: "All tools" },
+  { to: "/guides", label: "Guides" },
+  { to: "/learn", label: "Explainer" },
+]
 
 function SiteHeader() {
   return (
@@ -22,22 +28,12 @@ function SiteHeader() {
           </span>
           <span className="block text-sm text-muted-foreground">A Student Guide</span>
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap gap-x-4 gap-y-1">
-          <NavLink to="/" end className={navClass}>
-            Home
-          </NavLink>
-          {categories.map((category) => (
-            <NavLink
-              key={category.slug}
-              to={`/category/${category.slug}`}
-              className={navClass}
-            >
-              {category.name}
+        <nav aria-label="Main" className="-my-1 flex flex-wrap gap-x-5">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.end} className={navClass}>
+              {link.label}
             </NavLink>
           ))}
-          <NavLink to="/learn" className={navClass}>
-            Explainer
-          </NavLink>
         </nav>
       </div>
     </header>

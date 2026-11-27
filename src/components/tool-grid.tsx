@@ -1,32 +1,42 @@
-import { CautionBadge, CostBadge } from "@/components/labels"
+import { Link } from "react-router-dom"
+
+import { LabelChip, LastUpdateChip, LicenceBadge } from "@/components/labels"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { HoverEffect } from "@/components/ui/card-hover-effect"
-import { formatDate, type Tool } from "@/data"
+import type { Tool } from "@/data"
+
+function ToolCard({ tool }: { tool: Tool }) {
+  return (
+    <Card size="sm" className="relative h-full">
+      <CardHeader>
+        <CardTitle>
+          {/* The link covers the whole card, so the card is one click target. */}
+          <Link
+            to={`/tool/${tool.slug}`}
+            className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+          >
+            {tool.name}
+          </Link>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2 text-sm">
+        <p>{tool.description}</p>
+        <div className="flex flex-wrap gap-1.5">
+          <LabelChip label={tool.label} className="relative z-10" />
+          <LicenceBadge tool={tool} />
+          {tool.lastUpdate && <LastUpdateChip date={tool.lastUpdate} />}
+        </div>
+        {tool.replaces && <p className="text-muted-foreground">Free alternative to {tool.replaces}</p>}
+      </CardContent>
+    </Card>
+  )
+}
 
 export function ToolGrid({ items }: { items: Tool[] }) {
   return (
     <HoverEffect
       className="-m-1.5"
-      items={items.map((tool) => ({
-        link: `/tool/${tool.slug}`,
-        children: (
-          <Card size="sm" className="h-full">
-            <CardHeader>
-              <CardTitle>{tool.name}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
-              <p>{tool.description}</p>
-              <div className="flex flex-wrap gap-1.5">
-                <CostBadge tool={tool} />
-                {tool.caution && <CautionBadge />}
-              </div>
-              <p className="text-muted-foreground">
-                {tool.licence} · Last update {formatDate(tool.lastUpdate.date)}
-              </p>
-            </CardContent>
-          </Card>
-        ),
-      }))}
+      items={items.map((tool) => ({ key: tool.slug, children: <ToolCard tool={tool} /> }))}
     />
   )
 }

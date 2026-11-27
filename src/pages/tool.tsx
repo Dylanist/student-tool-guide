@@ -1,11 +1,12 @@
 import type { ReactNode } from "react"
-import { ShieldAlert, TriangleAlert } from "lucide-react"
+import { BookOpen, Link2, ShieldAlert } from "lucide-react"
 import { Link, useParams } from "react-router-dom"
 
-import { InstallGuide } from "@/components/install-guide"
-import { CautionBadge, CostBadge, OutLink } from "@/components/labels"
+import { GitHubMark, LabelChip, LastUpdateChip, LicenceBadge, OutLink } from "@/components/labels"
+import { PromptBox } from "@/components/prompt-box"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { formatDate, getCategory, getTool } from "@/data"
+import { Button } from "@/components/ui/button"
+import { getCategory, getTool } from "@/data"
 import { NotFoundPage } from "@/pages/not-found"
 
 function Fact({ term, children }: { term: string; children: ReactNode }) {
@@ -17,6 +18,12 @@ function Fact({ term, children }: { term: string; children: ReactNode }) {
   )
 }
 
+function linkName(url: string) {
+  const { hostname, pathname } = new URL(url)
+  if (hostname === "github.com") return "GitHub repo"
+  return hostname.replace(/^www\./, "") + (pathname.length > 1 ? pathname : "")
+}
+
 export function ToolPage() {
   const { slug } = useParams()
   const tool = getTool(slug)
@@ -24,25 +31,49 @@ export function ToolPage() {
   if (!tool) return <NotFoundPage />
 
   const category = getCategory(tool.category)
+  const onGitHub = new URL(tool.repo).hostname === "github.com"
 
   return (
     <article className="space-y-6">
-      <div className="space-y-2">
+      <header className="space-y-3">
         <h1 className="text-2xl font-semibold">{tool.name}</h1>
         <p>{tool.description}</p>
-        <div className="flex flex-wrap gap-1.5">
-          <CostBadge tool={tool} />
-          {tool.caution && <CautionBadge />}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <LabelChip label={tool.label} />
+          <LicenceBadge tool={tool} />
+          {tool.lastUpdate && <LastUpdateChip date={tool.lastUpdate} />}
         </div>
-      </div>
-
-      {tool.caution && (
-        <Alert>
-          <TriangleAlert aria-hidden="true" />
-          <AlertTitle>Use with caution</AlertTitle>
-          <AlertDescription>{tool.caution}</AlertDescription>
-        </Alert>
-      )}
+        {tool.replaces && (
+          <p className="w-fit rounded-lg border bg-muted/40 px-3 py-1.5 text-sm">
+            Free alternative to <span className="font-medium">{tool.replaces}</span>
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" className="h-10 px-4">
+            <a
+              href={tool.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                onGitHub
+                  ? `View ${tool.name} on GitHub (opens in a new tab)`
+                  : `View the official page for ${tool.name} (opens in a new tab)`
+              }
+            >
+              {onGitHub ? <GitHubMark /> : <Link2 aria-hidden="true" />}
+              {onGitHub ? "View on GitHub" : "Official page"}
+            </a>
+          </Button>
+          {tool.guide && (
+            <Button asChild className="h-10 px-4">
+              <Link to={`/guide/${tool.guide}`}>
+                <BookOpen aria-hidden="true" />
+                How to install
+              </Link>
+            </Button>
+          )}
+        </div>
+      </header>
 
       <dl className="border-t">
         {category && (
@@ -52,17 +83,18 @@ export function ToolPage() {
             </Link>
           </Fact>
         )}
-        <Fact term="Licence">{tool.licence}</Fact>
-        <Fact term="Official link">
+        {tool.labelReason && <Fact term="Why this label">{tool.labelReason}</Fact>}
+        <Fact term="Installation">{tool.installation}</Fact>
+        <Fact term="Documentation">{tool.documentation}</Fact>
+        <Fact term="Official source">
           <span className="flex flex-wrap gap-x-4 gap-y-1">
-            <OutLink href={tool.officialRepo}>GitHub repo</OutLink>
-            {tool.officialSite && <OutLink href={tool.officialSite}>Official site</OutLink>}
+            {tool.officialLinks.map((url) => (
+              <OutLink key={url} href={url}>
+                {linkName(url)}
+              </OutLink>
+            ))}
           </span>
         </Fact>
-        <Fact term="Last update">
-          {formatDate(tool.lastUpdate.date)} ({tool.lastUpdate.detail})
-        </Fact>
-        {tool.replaces && <Fact term="Paid tool it replaces">{tool.replaces}</Fact>}
       </dl>
 
       <Alert>
@@ -71,7 +103,7 @@ export function ToolPage() {
         <AlertDescription>{tool.safetyNote}</AlertDescription>
       </Alert>
 
-      {tool.guide && <InstallGuide guide={tool.guide} />}
+      <PromptBox key={tool.slug} tool={tool} />
     </article>
   )
 }

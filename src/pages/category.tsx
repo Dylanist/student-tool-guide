@@ -25,7 +25,6 @@ export function CategoryPage() {
           {items.length} {items.length === 1 ? "tool" : "tools"}
         </p>
       </div>
-      {/* The search and filter controls can go here. */}
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading tools…</p>}>
         <ToolGrid items={items} />
       </Suspense>

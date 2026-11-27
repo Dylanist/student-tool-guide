@@ -1,228 +1,1814 @@
 {
   "categories": [
-    { "slug": "notes", "name": "Notes" },
-    { "slug": "presentations", "name": "Presentations" },
-    { "slug": "ai-tools", "name": "AI tools" },
-    { "slug": "document-organisation", "name": "Document organisation" }
+    {
+      "slug": "notes",
+      "name": "Notes"
+    },
+    {
+      "slug": "presentations",
+      "name": "Presentations"
+    },
+    {
+      "slug": "research",
+      "name": "Research"
+    },
+    {
+      "slug": "document-organisation",
+      "name": "Document organisation"
+    },
+    {
+      "slug": "ai-tools",
+      "name": "AI tools"
+    },
+    {
+      "slug": "vpns-and-privacy",
+      "name": "VPNs and privacy"
+    },
+    {
+      "slug": "misc-repos",
+      "name": "Misc repos"
+    }
   ],
   "tools": [
+    {
+      "slug": "appflowy",
+      "name": "AppFlowy",
+      "category": "notes",
+      "description": "Workspace for notes, task lists and project pages, where you decide where your information is stored.",
+      "licence": "GNU AGPL-3.0 License",
+      "licenceColour": "green",
+      "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+      "officialLinks": [
+        "https://github.com/AppFlowy-IO/AppFlowy"
+      ],
+      "installation": "Official desktop installer; mobile apps available.",
+      "documentation": "Good",
+      "safetyNote": "Back up important work; check cloud/AI data handling before adding sensitive files.",
+      "label": "keep",
+      "labelReason": "Practical Notion alternative; check required features.",
+      "replaces": "Notion",
+      "officialLink": "https://github.com/AppFlowy-IO/AppFlowy"
+    },
+    {
+      "slug": "logseq",
+      "name": "Logseq",
+      "category": "notes",
+      "description": "Note-taking app that lets you link related ideas together, with your notes stored on your own computer.",
+      "licence": "GNU AGPL-3.0 License",
+      "licenceColour": "green",
+      "repo": "https://github.com/logseq",
+      "officialLinks": [
+        "https://github.com/logseq"
+      ],
+      "lastUpdate": "2026-10-07",
+      "installation": "Download desktop release; distinguish database beta from file-based versions.",
+      "documentation": "Good",
+      "safetyNote": "Back up notes before beta testing or migration; review plugins before installing.",
+      "label": "caution",
+      "labelReason": "Useful, but choose the version carefully.",
+      "officialLink": "https://github.com/logseq"
+    },
     {
       "slug": "joplin",
       "name": "Joplin",
       "category": "notes",
-      "description": "Note-taking app that syncs across phone and laptop and keeps your notes private.",
-      "costLabel": "open-source",
-      "costLabelText": "Open-source",
+      "description": "Free note-taking and to-do app with notebooks and checklists that syncs between your computer and phone.",
       "licence": "AGPL-3.0",
-      "officialRepo": "https://github.com/laurent22/joplin",
-      "lastUpdate": { "date": "2026-10-28", "detail": "v3.7.22, GitHub release" },
+      "licenceColour": "green",
+      "repo": "https://github.com/laurent22/joplin",
+      "officialLinks": [
+        "https://github.com/laurent22/joplin"
+      ],
+      "lastUpdate": "2026-10-28",
+      "installation": "Download the official installer for Windows/macOS or the Linux package; Android and iOS apps are also available. No coding or self-hosting required.",
+      "documentation": "Good, Official documentation, detailed encryption instructions, a support forum and contribution guides.",
       "safetyNote": "End-to-end encryption must be enabled manually for sync. Keep the encryption password safe: it cannot be recovered. Enable it on one device first, then sync the others rather than setting it up separately on every device.",
+      "label": "keep",
+      "labelReason": "Best of these two for straightforward notebooks, offline access and flexible sync options, including Dropbox, OneDrive and Nextcloud.",
       "replaces": "Evernote",
-      "guide": {
-        "title": "How to install Joplin",
-        "requirements": [
-          "A Windows or macOS computer. Joplin has a separate download for each.",
-          "No coding or self-hosting required."
-        ],
-        "requirementsGuide": {
-          "steps": [
-            { "text": "There is nothing else to install first. The Joplin installer is all you need." }
-          ]
-        },
-        "platforms": [
-          {
-            "os": "Windows",
-            "steps": [
-              {
-                "text": "Open Joplin's official install page.",
-                "link": { "label": "Joplin install page", "url": "https://joplinapp.org/help/install/" }
-              },
-              {
-                "text": "Find the Windows download and click the installer. Its file name starts with Joplin-Setup and ends in .exe.",
-                "screenshot": "the Windows download on Joplin's install page"
-              },
-              {
-                "text": "Open the downloaded file and follow the steps on screen.",
-                "screenshot": "the Joplin installer window"
-              }
-            ]
-          },
-          {
-            "os": "macOS",
-            "steps": [
-              {
-                "text": "Open Joplin's official install page.",
-                "link": { "label": "Joplin install page", "url": "https://joplinapp.org/help/install/" }
-              },
-              {
-                "text": "Find the macOS downloads. There are two .dmg files.",
-                "screenshot": "the macOS downloads on Joplin's install page"
-              },
-              { "text": "If your Mac has an Apple Silicon (M1) chip, download the file with arm64 in its name." },
-              { "text": "If your Mac does not have that chip, download the other .dmg file." },
-              {
-                "text": "Open the downloaded file and follow the steps on screen.",
-                "screenshot": "the opened Joplin .dmg window"
-              }
-            ]
-          },
-          {
-            "os": "Linux",
-            "steps": [
-              {
-                "text": "Please follow Joplin's official Linux instructions on its install page.",
-                "link": { "label": "Joplin install page", "url": "https://joplinapp.org/help/install/" }
-              }
-            ]
-          }
-        ],
-        "source": { "label": "Joplin install page (official docs)", "url": "https://joplinapp.org/help/install/" }
-      }
+      "guide": "joplin",
+      "officialLink": "https://joplinapp.org/help/install/"
     },
     {
       "slug": "siyuan",
       "name": "SiYuan",
       "category": "notes",
       "description": "Note-taking app where you link ideas together and keep everything on your own device.",
-      "costLabel": "freemium",
-      "costLabelText": "Freemium / paid features",
       "licence": "AGPL-3.0",
-      "officialRepo": "https://github.com/siyuan-note/siyuan",
-      "lastUpdate": { "date": "2026-11-10", "detail": "v3.8.10, GitHub release" },
+      "licenceColour": "blue",
+      "repo": "https://github.com/siyuan-note/siyuan",
+      "officialLinks": [
+        "https://github.com/siyuan-note/siyuan"
+      ],
+      "lastUpdate": "2026-10-29",
+      "installation": "Install through the official desktop/mobile app stores or download an installer from the project’s official sources. Docker hosting is optional, not required for normal use.",
+      "documentation": "Good. Detailed README, online user guide, FAQs, deployment instructions and changelogs.",
       "safetyNote": "Do not sync the live workspace using a normal third-party sync folder: the developers warn this can corrupt data. Keep the workspace outside the installation directory to avoid losing it during updates. If self-hosting, configure strong access authentication.",
-      "caution": "Worth keeping for advanced linked notes, but follow its workspace/sync rules and check paid-feature requirements before relying on it across devices.",
-      "replaces": "Notion"
+      "label": "caution",
+      "labelReason": "Worth keeping for advanced linked notes, but follow its workspace/sync rules and check paid-feature requirements before relying on it across devices.",
+      "replaces": "Notion",
+      "officialLink": "https://github.com/siyuan-note/siyuan"
+    },
+    {
+      "slug": "trilium-notes",
+      "name": "Trilium Notes",
+      "category": "notes",
+      "description": "Note-taking app that organises notes in a tree, so you can build one big collection of linked notes.",
+      "licence": "AGPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/TriliumNext/Trilium",
+      "officialLinks": [
+        "https://github.com/TriliumNext/Trilium"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Download stable desktop package; server/Docker is optional for sync.",
+      "documentation": "Good",
+      "safetyNote": "Back up the database before upgrades; protect server access. Per-note encryption does not mean every note is encrypted.",
+      "label": "keep",
+      "labelReason": "Useful for a large, linked personal knowledge base.",
+      "replaces": "Evernote",
+      "officialLink": "https://github.com/TriliumNext/Trilium"
+    },
+    {
+      "slug": "anki",
+      "name": "Anki",
+      "category": "notes",
+      "description": "Flashcard app that shows each card again just before you would forget it, so revision sticks.",
+      "licence": "AGPL-3.0-or-later",
+      "licenceColour": "green",
+      "repo": "https://github.com/ankitects/anki",
+      "officialLinks": [
+        "https://github.com/ankitects/anki"
+      ],
+      "lastUpdate": "2026-11-13",
+      "installation": "Install desktop app from official site; Android via AnkiDroid, iOS via paid AnkiMobile.",
+      "documentation": "Good",
+      "safetyNote": "26.09.4 fixes shared-deck code execution. Update before importing unfamiliar decks; review add-ons and card accuracy.",
+      "label": "keep",
+      "labelReason": "Strong for regular revision; requires consistent reviews.",
+      "replaces": "Quizlet Plus",
+      "guide": "anki",
+      "officialLink": "https://apps.ankiweb.net/"
+    },
+    {
+      "slug": "zettlr",
+      "name": "Zettlr",
+      "category": "notes",
+      "description": "Writing app for essays and research notes. You write in plain text and can save the finished work as a PDF or Word file.",
+      "licence": "GPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/Zettlr/Zettlr",
+      "officialLinks": [
+        "https://github.com/Zettlr/Zettlr"
+      ],
+      "lastUpdate": "2026-11-13",
+      "installation": "Official Windows/macOS/Linux installer; LaTeX optional for some PDF exports.",
+      "documentation": "Good",
+      "safetyNote": "Back up Markdown files. Cloud grammar checks can send text externally; review settings before sensitive writing.",
+      "label": "keep",
+      "labelReason": "Good for academic Markdown writing and citations.",
+      "officialLink": "https://github.com/Zettlr/Zettlr"
     },
     {
       "slug": "marp",
       "name": "Marp",
       "category": "presentations",
-      "description": "Lets you write slides in plain text (Markdown) and turn them into a slideshow.",
-      "costLabel": "open-source",
-      "costLabelText": "Open-source",
+      "description": "Lets you write slides as plain text and turn them into a slideshow, so you can focus on your ideas instead of design.",
       "licence": "MIT",
-      "officialRepo": "https://github.com/marp-team/marp",
-      "officialSite": "https://marp.app/",
-      "lastUpdate": { "date": "2026-09-06", "detail": "Marp CLI v4.5.1, GitHub release" },
+      "licenceColour": "green",
+      "repo": "https://github.com/marp-team/marp",
+      "officialLinks": [
+        "https://github.com/marp-team/marp",
+        "https://marp.app/"
+      ],
+      "lastUpdate": "2026-09-06",
+      "installation": "Install Marp extension in VS Code, also a CLI is available",
+      "documentation": "Good",
       "safetyNote": "Review exports; avoid untrusted embedded HTML/scripts.",
-      "replaces": "PowerPoint / Canva Pro, for basic presentations",
-      "guide": {
-        "title": "How to install Marp CLI",
-        "requirements": [
-          "\"Node.js v18 and later is required to use Marp CLI.\" (Marp CLI official docs)",
-          "Google Chrome, Microsoft Edge or Mozilla Firefox, if you want to make a PDF.",
-          "A terminal: PowerShell on Windows, or Terminal on macOS and Linux."
-        ],
-        "requirementsGuide": {
-          "platforms": [
-            {
-              "os": "Windows",
-              "steps": [
-                {
-                  "text": "Open the official Node.js download page.",
-                  "link": { "label": "Node.js downloads", "url": "https://nodejs.org/en/download" }
-                },
-                {
-                  "text": "In the section for a prebuilt Node.js, choose Windows, then click Windows Installer (.msi).",
-                  "screenshot": "the Windows Installer button on the Node.js page"
-                },
-                {
-                  "text": "Open the downloaded file and follow the steps on screen.",
-                  "screenshot": "the Node.js installer window"
-                },
-                {
-                  "text": "This command shows your Node.js version, which must be v18 or later. Open a new PowerShell window and run it there.",
-                  "command": "node -v"
-                },
-                {
-                  "text": "This command shows your npm version, so you know npm installed too. Run it in the same PowerShell window.",
-                  "command": "npm -v"
-                }
-              ]
-            },
-            {
-              "os": "macOS",
-              "steps": [
-                {
-                  "text": "Open the official Node.js download page.",
-                  "link": { "label": "Node.js downloads", "url": "https://nodejs.org/en/download" }
-                },
-                {
-                  "text": "In the section for a prebuilt Node.js, choose macOS, then click macOS Installer (.pkg).",
-                  "screenshot": "the macOS Installer button on the Node.js page"
-                },
-                {
-                  "text": "Open the downloaded file and follow the steps on screen.",
-                  "screenshot": "the Node.js installer window on a Mac"
-                },
-                {
-                  "text": "This command shows your Node.js version, which must be v18 or later. Open a new Terminal window and run it there.",
-                  "command": "node -v"
-                },
-                {
-                  "text": "This command shows your npm version, so you know npm installed too. Run it in the same Terminal window.",
-                  "command": "npm -v"
-                }
-              ]
-            },
-            {
-              "os": "Linux",
-              "steps": [
-                {
-                  "text": "Choose Linux on the official Node.js download page and follow the steps there.",
-                  "link": { "label": "Node.js downloads", "url": "https://nodejs.org/en/download" }
-                }
-              ]
-            }
-          ]
-        },
-        "steps": [
-          { "text": "Open your terminal: PowerShell on Windows, or Terminal on macOS and Linux." },
-          {
-            "text": "This command installs Marp CLI so you can use the marp command in any folder. Type it in your terminal and press Enter.",
-            "command": "npm install -g @marp-team/marp-cli"
-          },
-          { "text": "In a folder of your choice, create a plain-text file named slide-deck.md and write some Markdown in it." },
-          { "text": "In your terminal, go to that folder: type cd and a space, drag the folder into the terminal window, then press Enter." },
-          {
-            "text": "This command turns slide-deck.md into slide-deck.html in the same folder. Run it in your terminal, inside that folder.",
-            "command": "marp slide-deck.md"
-          },
-          {
-            "text": "This command makes a PDF of your slides, using one of the browsers listed under Requirements. Run it in the same place.",
-            "command": "marp --pdf slide-deck.md"
-          }
-        ],
-        "source": { "label": "Marp CLI README (official repo)", "url": "https://github.com/marp-team/marp-cli" }
-      }
+      "label": "keep",
+      "labelReason": "Best for text-led slides.",
+      "replaces": "PowerPoint / Canva Pro, for basic presentations.",
+      "guide": "marp-cli",
+      "officialLink": "https://github.com/marp-team/marp-cli"
+    },
+    {
+      "slug": "slidev",
+      "name": "Slidev",
+      "category": "presentations",
+      "description": "Builds slides from plain text and lets you add live code and animations. You need to be comfortable running a few commands.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/slidevjs/slidev",
+      "officialLinks": [
+        "https://github.com/slidevjs/slidev"
+      ],
+      "lastUpdate": "2026-11-05",
+      "installation": "Install Node.js 22.12+; run npm init slidev. Online trial also available.",
+      "documentation": "Good",
+      "safetyNote": "Slides/themes can include executable JavaScript. Use trusted packages and keep the development server private.",
+      "label": "keep",
+      "labelReason": "Best for technical presentations; some coding needed.",
+      "replaces": "PPT",
+      "guide": "slidev",
+      "officialLink": "https://sli.dev/guide"
+    },
+    {
+      "slug": "reveal-js",
+      "name": "reveal.js",
+      "category": "presentations",
+      "description": "Free tool for making slideshows that run in a web browser, with animations and transitions. You edit the slides as files, so it suits people who like building websites.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/hakimel/reveal.js",
+      "officialLinks": [
+        "https://github.com/hakimel/reveal.js"
+      ],
+      "lastUpdate": "2026-10-01",
+      "installation": "Download starter files, edit HTML/Markdown and open locally; Node.js for development.",
+      "documentation": "Good",
+      "safetyNote": "Use current release: 6.0.2 fixes cross-origin XSS. Review scripts/plugins before opening third-party decks.",
+      "label": "keep",
+      "labelReason": "Flexible browser slides if comfortable editing files.",
+      "library": true,
+      "officialLink": "https://github.com/hakimel/reveal.js"
+    },
+    {
+      "slug": "presenton",
+      "name": "Presenton",
+      "category": "presentations",
+      "description": "Makes an editable slideshow from a prompt or a document you upload. Use it as a first draft and check the facts yourself.",
+      "licence": "Apache-2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/presenton/presenton",
+      "officialLinks": [
+        "https://github.com/presenton/presenton"
+      ],
+      "installation": "Desktop installer; Docker optional.",
+      "documentation": "Good",
+      "safetyNote": "Cloud AI may upload content and incur API charges. Check generated facts.",
+      "label": "caution",
+      "labelReason": "Useful drafts, not finished research.",
+      "replaces": "Gamma",
+      "officialLink": "https://github.com/presenton/presenton"
+    },
+    {
+      "slug": "impress-js",
+      "name": "impress.js",
+      "category": "presentations",
+      "description": "Makes slideshows where the view zooms and moves around one big picture instead of flipping slide by slide. It runs in a web browser and needs some code editing.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/impress/impress.js",
+      "officialLinks": [
+        "https://github.com/impress/impress.js"
+      ],
+      "lastUpdate": "2026-07-23",
+      "installation": "Download release/demo; edit HTML and CSS, then open in a modern browser.",
+      "documentation": "Good",
+      "safetyNote": "Use trusted scripts; test on the presenting computer. Heavy zoom/rotation can reduce accessibility.",
+      "label": "caution",
+      "labelReason": "Good for zoomable storytelling; more manual setup.",
+      "replaces": "Prezi",
+      "library": true,
+      "officialLink": "https://github.com/impress/impress.js"
+    },
+    {
+      "slug": "patzilla",
+      "name": "PatZilla",
+      "category": "research",
+      "description": "Search tool for patents that helps you check whether an invention already exists. Setting it up takes technical skill.",
+      "licence": "GNU AGPL-3.0 License",
+      "licenceColour": "green",
+      "repo": "https://github.com/ip-tools/patzilla",
+      "officialLinks": [
+        "https://github.com/ip-tools/patzilla"
+      ],
+      "lastUpdate": "2026-11-02",
+      "installation": "Python or Docker deployment; configure patent-data services.",
+      "documentation": "Good, technical",
+      "safetyNote": "Data sources may need credentials or paid access; results do not establish patent clearance.",
+      "label": "caution",
+      "labelReason": "Specialist setup and research skills needed.",
+      "officialLink": "https://github.com/ip-tools/patzilla"
+    },
+    {
+      "slug": "piq",
+      "name": "Piq",
+      "category": "research",
+      "description": "You describe an invention and it uses AI to search for similar existing patents. Treat the results as a starting point, not a final answer.",
+      "licence": "MIT license",
+      "licenceColour": "green",
+      "repo": "https://github.com/pqaidevteam/pqai",
+      "officialLinks": [
+        "https://github.com/pqaidevteam/pqai"
+      ],
+      "lastUpdate": "2026-10-21",
+      "installation": "Use linked web app; local deployment requires technical setup.",
+      "documentation": "OK, technical",
+      "safetyNote": "Avoid submitting confidential inventions without checking data policy; manually review results.",
+      "label": "caution",
+      "labelReason": "Useful starting point, not a definitive patent assessment.",
+      "officialLink": "https://github.com/pqaidevteam/pqai"
+    },
+    {
+      "slug": "jabref",
+      "name": "JabRef",
+      "category": "research",
+      "description": "Manages your list of research sources and builds citations and bibliographies. It is useful if you write reports in LaTeX, a document-writing system.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/JabRef/jabref",
+      "officialLinks": [
+        "https://github.com/JabRef/jabref"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Download stable desktop installer; browser extension optional.",
+      "documentation": "Good: official repository. Stable v5.15 is out, with v6.0 betas also available.",
+      "safetyNote": "Check imported metadata and back up your .bib files. Use stable rather than beta builds for coursework.",
+      "label": "keep",
+      "labelReason": "Especially useful for BibTeX and LaTeX research.",
+      "officialLink": "https://github.com/JabRef/jabref"
+    },
+    {
+      "slug": "kiwix",
+      "name": "Kiwix",
+      "category": "research",
+      "description": "Lets you read Wikipedia and other websites offline, with no internet connection.",
+      "licence": "GPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/kiwix/kiwix-desktop",
+      "officialLinks": [
+        "https://github.com/kiwix/kiwix-desktop"
+      ],
+      "lastUpdate": "2026-10-13",
+      "installation": "Install Kiwix Desktop on Windows/Linux, then download ZIM archives; other platforms use separate apps.",
+      "documentation": "Good: official desktop repository, with v2.5.1 as the latest release.",
+      "safetyNote": "Download offline archives (ZIM files) only from trusted sources. They are snapshots and don't update automatically.",
+      "label": "keep",
+      "labelReason": "Useful when internet access is limited.",
+      "officialLink": "https://github.com/kiwix/kiwix-desktop"
+    },
+    {
+      "slug": "searxng",
+      "name": "SearXNG",
+      "category": "research",
+      "description": "Search engine that gathers results from many other search engines without tracking you.",
+      "licence": "AGPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/searxng/searxng",
+      "officialLinks": [
+        "https://github.com/searxng/searxng"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Use a trusted public instance in browser, or self-host using official container setup.",
+      "documentation": "Good: official repository and changelog. It uses rolling, commit-based versions rather than stable releases.",
+      "safetyNote": "A public instance's operator can see your queries. Self-hosting reduces that trust requirement. It is not a VPN or an anonymity guarantee.",
+      "label": "caution",
+      "labelReason": "Privacy depends on the instance and its configuration.",
+      "officialLink": "https://github.com/searxng/searxng"
+    },
+    {
+      "slug": "hypothesis",
+      "name": "Hypothesis",
+      "category": "research",
+      "description": "Lets you highlight and comment on web pages and PDFs, and share notes with classmates.",
+      "licence": "BSD-2-Clause",
+      "licenceColour": "green",
+      "repo": "https://github.com/hypothesis/client",
+      "officialLinks": [
+        "https://github.com/hypothesis/client"
+      ],
+      "lastUpdate": "2026-11-12",
+      "installation": "Create account and install official browser extension or use supported web annotation entry point.",
+      "documentation": "Good: official client repository and help pages. The GitHub client tags are marked pre-release.",
+      "safetyNote": "Choose private notes or a restricted group before commenting on sensitive material. Public annotations can be read by anyone.",
+      "label": "keep",
+      "labelReason": "Useful for collaborative reading. Check who can see a note before you post it.",
+      "officialLink": "https://github.com/hypothesis/client"
+    },
+    {
+      "slug": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "category": "document-organisation",
+      "description": "Turns scanned paperwork into a searchable archive that you run on a computer you control. You can find a document later by searching for words inside it.",
+      "licence": "GPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/paperless-ngx/paperless-ngx",
+      "officialLinks": [
+        "https://github.com/paperless-ngx/paperless-ngx"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Deploy with Docker Compose; configure storage, account and OCR language.",
+      "documentation": "Good",
+      "safetyNote": "Documents are stored unencrypted by the app. Use a trusted host, disk encryption and backups; never put confidential files in public demo.",
+      "label": "caution",
+      "labelReason": "Useful archive if you can maintain a private server.",
+      "officialLink": "https://github.com/paperless-ngx/paperless-ngx"
+    },
+    {
+      "slug": "zotero",
+      "name": "Zotero",
+      "category": "document-organisation",
+      "description": "Collects and organises your research sources and PDFs, and builds citations and bibliographies for your essays.",
+      "licence": "AGPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/zotero/zotero",
+      "officialLinks": [
+        "https://zotero.org"
+      ],
+      "lastUpdate": "2026-11-06",
+      "installation": "Desktop app + browser Connector.",
+      "documentation": "Good",
+      "safetyNote": "Check imported authors, titles and dates before submitting citations.",
+      "label": "keep",
+      "labelReason": "Particularly useful for coursework.",
+      "replaces": "EndNote / RefWorks, for reference management.",
+      "guide": "zotero",
+      "officialLink": "https://www.zotero.org/"
+    },
+    {
+      "slug": "calibre",
+      "name": "Calibre",
+      "category": "document-organisation",
+      "description": "Manages your e-book library and converts books between formats so they work on your e-reader or phone.",
+      "licence": "GPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/kovidgoyal/calibre",
+      "officialLinks": [
+        "https://github.com/kovidgoyal/calibre"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Official desktop installer for Windows/macOS/Linux; no server needed.",
+      "documentation": "Good",
+      "safetyNote": "Keep updated: crafted e-books and exposed Content servers have had security flaws. Trust plugins; back up the library.",
+      "label": "keep",
+      "labelReason": "Strong e-book management and format conversion.",
+      "officialLink": "https://github.com/kovidgoyal/calibre"
+    },
+    {
+      "slug": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "category": "document-organisation",
+      "description": "Adds searchable text to scanned PDFs so you can search and copy words from them. You run it by typing commands.",
+      "licence": "MPL-2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/ocrmypdf/OCRmyPDF",
+      "officialLinks": [
+        "https://github.com/ocrmypdf/OCRmyPDF"
+      ],
+      "installation": "Command-line tool; Mac/Linux packages or Windows WSL.",
+      "documentation": "Good, technical",
+      "safetyNote": "Preserve originals; check OCR errors and keep dependencies updated.",
+      "label": "keep",
+      "labelReason": "If you frequently use scanned documents.",
+      "replaces": "Adobe Acrobat Pro",
+      "officialLink": "https://github.com/ocrmypdf/OCRmyPDF"
+    },
+    {
+      "slug": "xournalpp",
+      "name": "Xournal++",
+      "category": "document-organisation",
+      "description": "Lets you write by hand and annotate PDFs on a laptop or tablet, with a stylus or mouse.",
+      "licence": "GPL-2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/xournalpp/xournalpp",
+      "officialLinks": [
+        "https://github.com/xournalpp/xournalpp"
+      ],
+      "lastUpdate": "2026-11-14",
+      "installation": "Official Windows/macOS installer or Linux package/Flatpak; stylus optional.",
+      "documentation": "Good: official repository and releases, latest release 1.3.6.",
+      "safetyNote": "Keep the linked source PDFs with your .xopp files, because they aren't embedded by default. Save an editable original before exporting.",
+      "label": "keep",
+      "labelReason": "Good for handwritten notes and PDF annotation.",
+      "guide": "xournalpp",
+      "officialLink": "https://github.com/xournalpp/xournalpp"
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "category": "ai-tools",
+      "description": "Runs AI chat models on your own computer instead of online. You start it by typing commands.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/ollama/ollama",
+      "officialLinks": [
+        "https://github.com/ollama/ollama"
+      ],
+      "lastUpdate": "2026-11-19",
+      "installation": "Official desktop installer or Linux installation; download a model and run ollama run <model>.",
+      "documentation": "Good",
+      "safetyNote": "Keep the API private and update regularly. Local models need RAM/storage; cloud models send data off-device. Model licences vary.",
+      "label": "keep",
+      "labelReason": "Useful local model runner; choose a model your laptop can handle.",
+      "replaces": "Some Paid AI-Chats",
+      "guide": "ollama",
+      "officialLink": "https://ollama.com/download"
     },
     {
       "slug": "jan",
       "name": "Jan",
       "category": "ai-tools",
       "description": "Desktop app for downloading and chatting with AI models that can run fully offline.",
-      "costLabel": "open-source",
-      "costLabelText": "Open-source",
       "licence": "Apache-2.0",
-      "officialRepo": "https://github.com/janhq/jan",
-      "officialSite": "https://jan.ai",
-      "lastUpdate": { "date": "2026-10-28", "detail": "v0.8.8, GitHub release" },
+      "licenceColour": "green",
+      "repo": "https://github.com/janhq/jan",
+      "officialLinks": [
+        "https://jan.ai"
+      ],
+      "installation": "Install app, then download an AI model.",
+      "documentation": "Good",
       "safetyNote": "Local models need sufficient RAM; cloud mode sends prompts externally.",
-      "replaces": "ChatGPT"
+      "label": "keep",
+      "labelReason": "Good for offline AI.",
+      "replaces": "ChatGPT",
+      "guide": "jan",
+      "officialLink": "https://jan.ai/"
+    },
+    {
+      "slug": "gpt4all",
+      "name": "GPT4All",
+      "category": "ai-tools",
+      "description": "App for chatting with AI models privately on your own computer, with no internet or special graphics card needed.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/nomic-ai/gpt4all",
+      "officialLinks": [
+        "https://github.com/nomic-ai/gpt4all"
+      ],
+      "lastUpdate": "2026-02-25",
+      "installation": "Install desktop app, then download a supported model; dedicated GPU not required.",
+      "documentation": "Good",
+      "safetyNote": "Update promptly; secure accounts/API keys and limit agent tools. Cloud APIs incur charges and receive submitted data.",
+      "label": "keep",
+      "labelReason": "Accessible local chat; model quality and hardware limits apply.",
+      "replaces": "Some Paid AI-Chats",
+      "officialLink": "https://github.com/nomic-ai/gpt4all"
+    },
+    {
+      "slug": "librechat",
+      "name": "LibreChat",
+      "category": "ai-tools",
+      "description": "Chat app that lets you use many different AI services from one place. You set it up yourself, which takes some work.",
+      "licence": "MIT",
+      "licenceColour": "green",
+      "repo": "https://github.com/danny-avila/LibreChat",
+      "officialLinks": [
+        "https://github.com/danny-avila/LibreChat"
+      ],
+      "lastUpdate": "2026-11-17",
+      "installation": "Docker Compose recommended; configure environment, database and model/API credentials.",
+      "documentation": "Good",
+      "safetyNote": "Secure network access; cloud APIs send data externally. Review tools/plugins before enabling.",
+      "label": "caution",
+      "labelReason": "Flexible interface, but self-hosting needs maintenance.",
+      "replaces": "Some Paid AI-Chats",
+      "officialLink": "https://github.com/danny-avila/LibreChat"
+    },
+    {
+      "slug": "open-webui",
+      "name": "Open WebUI",
+      "category": "ai-tools",
+      "description": "Chat page in your browser for AI models, including ones running on your own computer with Ollama. You set it up yourself.",
+      "licence": "Open WebUI License (BSD-3-Clause + branding clause)",
+      "licenceColour": "blue",
+      "repo": "https://github.com/open-webui/open-webui",
+      "officialLinks": [
+        "https://github.com/open-webui/open-webui"
+      ],
+      "installation": "Install supported package/container; connect a model backend.",
+      "documentation": "Good",
+      "safetyNote": "Secure network access; cloud APIs send data externally. Review tools/plugins before enabling.",
+      "label": "caution",
+      "labelReason": "More setup than Jan.",
+      "officialLink": "https://github.com/open-webui/open-webui"
+    },
+    {
+      "slug": "gluetun",
+      "name": "Gluetun",
+      "category": "vpns-and-privacy",
+      "description": "Makes sure other apps on your computer only reach the internet through a VPN, which is a private, encrypted connection. It is for advanced users and needs a VPN provider.",
+      "licence": "MIT license",
+      "licenceColour": "green",
+      "repo": "https://github.com/passteque/gluetun",
+      "officialLinks": [
+        "https://github.com/passteque/gluetun"
+      ],
+      "lastUpdate": "2026-11-12",
+      "installation": "Docker Compose; configure a supported VPN provider or server.",
+      "documentation": "Good, technical",
+      "safetyNote": "Protect VPN keys; test routing and kill switch. It does not provide a free VPN service.",
+      "label": "caution",
+      "labelReason": "Useful for Docker users, unnecessary for basic browsing.",
+      "officialLink": "https://github.com/passteque/gluetun"
+    },
+    {
+      "slug": "outline-client",
+      "name": "Outline Client",
+      "category": "vpns-and-privacy",
+      "description": "App that connects to an Outline VPN server, a private, encrypted link to the internet. You need a server set up first.",
+      "licence": "Apache-2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/Jigsaw-Code/outline-apps",
+      "officialLinks": [
+        "https://github.com/Jigsaw-Code/outline-apps"
+      ],
+      "lastUpdate": "2026-11-17",
+      "installation": "Install Outline Client and import access key; server owner sets up server with Outline Manager.",
+      "documentation": "Good: official site and repository. The old repository link now redirects to OutlineFoundation, and releases are listed per platform.",
+      "safetyNote": "You need a server first, and your traffic is only as private as the server's operator. Keep access keys private. Hosting can cost money.",
+      "label": "caution",
+      "labelReason": "It needs a server you trust and isn't a ready-made free VPN.",
+      "officialLink": "https://github.com/Jigsaw-Code/outline-apps"
+    },
+    {
+      "slug": "keepassxc",
+      "name": "KeePassXC",
+      "category": "vpns-and-privacy",
+      "description": "Password manager that keeps your logins in an encrypted file on your own device. It works offline.",
+      "licence": "GPL-2.0 or GPL-3.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/keepassxreboot/keepassxc",
+      "officialLinks": [
+        "https://keepassxc.org"
+      ],
+      "lastUpdate": "2026-10-17",
+      "installation": "Desktop installer; browser extension optional.",
+      "documentation": "Good",
+      "safetyNote": "Back up the vault and any key file; lost credentials can mean permanent lockout.",
+      "label": "keep",
+      "labelReason": "If you want control over your vault file.",
+      "replaces": "1Password",
+      "officialLink": "https://keepassxc.org"
+    },
+    {
+      "slug": "bitwarden",
+      "name": "Bitwarden",
+      "category": "vpns-and-privacy",
+      "description": "Password manager that stores your logins securely and syncs them between your computer and phone. It can also create strong passwords for you.",
+      "licence": "GPL-3.0 + separate Bitwarden License (bitwarden_license folder)",
+      "licenceColour": "blue",
+      "repo": "https://github.com/bitwarden/clients",
+      "officialLinks": [
+        "https://bitwarden.com"
+      ],
+      "installation": "Browser extension + mobile app; desktop optional.",
+      "documentation": "Good",
+      "safetyNote": "Use a unique master passphrase, enable two-step login, and save the recovery code securely.",
+      "label": "keep",
+      "labelReason": "Practical default for daily use.",
+      "replaces": "1Password",
+      "officialLink": "https://bitwarden.com"
+    },
+    {
+      "slug": "openvpn",
+      "name": "OpenVPN",
+      "category": "vpns-and-privacy",
+      "description": "Software that connects your device to a VPN server, a private, encrypted link to the internet. You need a trusted server or a setup file from a provider.",
+      "licence": "GPL-2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/OpenVPN/openvpn",
+      "officialLinks": [
+        "https://github.com/OpenVPN/openvpn"
+      ],
+      "lastUpdate": "2026-11-05",
+      "installation": "Install community OpenVPN client/package; import a trusted server .ovpn profile.",
+      "documentation": "Good",
+      "safetyNote": "Profiles can invoke privileged features/scripts. Trust provider/config, protect private keys and install security updates.",
+      "label": "caution",
+      "officialLink": "https://github.com/OpenVPN/openvpn"
+    },
+    {
+      "slug": "satori",
+      "name": "Satori",
+      "category": "misc-repos",
+      "description": "Turns code that describes a layout into a picture, such as the preview card that shows when you share a link.",
+      "licence": "Mozilla Public License Version 2.0",
+      "licenceColour": "green",
+      "repo": "https://github.com/vercel/satori",
+      "officialLinks": [
+        "https://github.com/vercel/satori"
+      ],
+      "lastUpdate": "2026-10-20",
+      "installation": "Node.js project; install satori through npm and supply fonts.",
+      "documentation": "Good, technical",
+      "safetyNote": "Only some HTML/CSS is supported; check output and font/image permissions.",
+      "label": "keep",
+      "labelReason": "For coded graphics, not manual design.",
+      "replaces": "Bannerbear",
+      "library": true,
+      "officialLink": "https://github.com/vercel/satori"
+    },
+    {
+      "slug": "remotion",
+      "name": "Remotion",
+      "category": "misc-repos",
+      "description": "Lets you make videos by writing code, so you can repeat the same video style with different text or data.",
+      "licence": "Free License & Company License (Custom)",
+      "licenceColour": "blue",
+      "repo": "https://github.com/remotion-dev/remotion",
+      "officialLinks": [
+        "https://remotion.dev"
+      ],
+      "installation": "Node.js + Remotion project; coding required.",
+      "documentation": "Good",
+      "safetyNote": "Check commercial licensing before business use.",
+      "label": "caution",
+      "labelReason": "Useful for coded videos, not quick manual edits.",
+      "replaces": "Adobe After Effects",
+      "library": true,
+      "officialLink": "https://remotion.dev"
+    },
+    {
+      "slug": "recharts",
+      "name": "Recharts",
+      "category": "misc-repos",
+      "description": "Helps you turn numbers into line, bar and pie charts on a website you are building.",
+      "licence": "MIT license",
+      "licenceColour": "green",
+      "repo": "https://github.com/recharts/recharts",
+      "officialLinks": [
+        "https://github.com/recharts/recharts"
+      ],
+      "installation": "In a React project: npm install recharts react-is.",
+      "documentation": "Good",
+      "safetyNote": "Match react-is to your React version; avoid exposing private data in public charts.",
+      "label": "keep",
+      "labelReason": "Useful for React projects.",
+      "replaces": "Highcharts, for some web-charting tasks.",
+      "library": true,
+      "officialLink": "https://github.com/recharts/recharts"
+    },
+    {
+      "slug": "mermaid",
+      "name": "Mermaid",
+      "category": "misc-repos",
+      "description": "Lets you make flowcharts, timelines and other diagrams by typing short text instead of drawing shapes. When you change the text, the diagram updates.",
+      "licence": "MIT licensed",
+      "licenceColour": "green",
+      "repo": "https://github.com/mermaid-js/mermaid",
+      "officialLinks": [
+        "https://github.com/mermaid-js/mermaid"
+      ],
+      "installation": "Use its browser editor; npm installation optional.",
+      "documentation": "Good",
+      "safetyNote": "Clean untrusted Mermaid inputs; enable securityLevel: 'strict' in settings and keep the package updated to block harmful scripts.",
+      "label": "keep",
+      "labelReason": "Keep updated; use strict/sandboxed rendering for untrusted diagrams.",
+      "replaces": "Lucidchart",
+      "library": true,
+      "officialLink": "https://github.com/mermaid-js/mermaid"
+    },
+    {
+      "slug": "diagrams",
+      "name": "Diagrams (by mingrammer)",
+      "category": "misc-repos",
+      "description": "Draws diagrams of how computer systems connect, from a few lines of code instead of dragging shapes.",
+      "licence": "MIT license",
+      "licenceColour": "green",
+      "repo": "https://github.com/mingrammer/diagrams",
+      "officialLinks": [
+        "https://github.com/mingrammer/diagrams"
+      ],
+      "lastUpdate": "2026-11-21",
+      "installation": "Install Python and Graphviz, then pip install diagrams; browser playground also available.",
+      "documentation": "Good, technical",
+      "safetyNote": "Diagram scripts are Python code: inspect unfamiliar scripts before running.",
+      "label": "keep",
+      "labelReason": "For technical diagrams, not general drawing.",
+      "replaces": "Lucidchart",
+      "library": true,
+      "officialLink": "https://github.com/mingrammer/diagrams"
+    },
+    {
+      "slug": "reverse-engineer-anything",
+      "name": "Reverse Engineer Anything",
+      "category": "misc-repos",
+      "description": "Uses AI helpers to look inside a program and explain how it works. It is advanced, and you should only use it on software you have permission to study.",
+      "licence": "MIT license",
+      "licenceColour": "green",
+      "repo": "https://github.com/morluto/rea",
+      "officialLinks": [
+        "https://github.com/morluto/rea"
+      ],
+      "installation": "Install Node.js/npm, run npx rea-agents setup; extra tools depend on target.",
+      "documentation": "Good, technical",
+      "safetyNote": "Analyse only authorised targets; isolate unknown executables. Model providers may receive analysis results.",
+      "label": "caution",
+      "labelReason": "Advanced tool, not a beginner app builder.",
+      "officialLink": "https://github.com/morluto/rea"
+    },
+    {
+      "slug": "artcraft",
+      "name": "ArtCraft",
+      "category": "misc-repos",
+      "description": "App for making images and videos from text descriptions using AI. The app is free, but the AI services it connects to may cost money.",
+      "licence": "Apache-2.0 license",
+      "licenceColour": "green",
+      "repo": "https://github.com/storytold",
+      "officialLinks": [
+        "https://github.com/storytold"
+      ],
+      "installation": "Official desktop download; source builds also available.",
+      "documentation": "OK. More developer-focused",
+      "safetyNote": "External model services have separate costs and policies; check uploaded-asset rights.",
+      "label": "caution",
+      "labelReason": "Open-source app does not mean free generation.",
+      "officialLink": "https://github.com/storytold"
+    },
+    {
+      "slug": "video-shotcraft",
+      "name": "Video-shotcraft",
+      "category": "misc-repos",
+      "description": "Add-on that helps an AI assistant plan and make short product promo videos. It is not a stand-alone video editor.",
+      "licence": "Apache-2.0 license",
+      "licenceColour": "green",
+      "repo": "https://vincentwei1021.github.io/video-shotcraft/library.html",
+      "officialLinks": [
+        "https://vincentwei1021.github.io/video-shotcraft/library.html"
+      ],
+      "lastUpdate": "2026-11-01",
+      "installation": "Install skill with npx skills add Vincentwei1021/video-shotcraft; needs Node.js and FFmpeg.",
+      "documentation": "Good, technical",
+      "safetyNote": "Review agent commands; anonymise screenshots and check audio credits and Remotion licensing.",
+      "label": "caution",
+      "labelReason": "Useful with a coding agent; not a standalone editor.",
+      "officialLink": "https://vincentwei1021.github.io/video-shotcraft/library.html"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "marp-cli",
+      "tool": "marp",
+      "title": "How to install Marp CLI",
+      "requirements": [
+        "Node.js v18 or later. The Marp CLI README says: \"Node.js v18 and later is required to use Marp CLI.\" (checked 27 November 2026)",
+        "Google Chrome, Microsoft Edge or Mozilla Firefox, but only if you want to make a PDF.",
+        "A terminal, which is a window where you type commands: PowerShell on Windows, Terminal on macOS and Linux."
+      ],
+      "requirementsGuide": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js website: https://nodejs.org/"
+                  },
+                  {
+                    "text": "Download the LTS installer. LTS means \"long-term support\", which is the stable version."
+                  },
+                  {
+                    "text": "Run the installer and keep the default choices."
+                  },
+                  {
+                    "text": "Close PowerShell and open it again, then check that Node.js installed:",
+                    "code": {
+                      "lang": "powershell",
+                      "text": "node --version"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js website: https://nodejs.org/"
+                  },
+                  {
+                    "text": "Download the LTS installer."
+                  },
+                  {
+                    "text": "Run the installer and keep the default choices."
+                  },
+                  {
+                    "text": "Open Terminal and check that Node.js installed:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "node --version"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js download page: https://nodejs.org/en/download"
+                  },
+                  {
+                    "text": "Choose Linux and follow the commands shown on that page. Do not use `sudo apt install nodejs`, because it can install an older version than this tool needs."
+                  },
+                  {
+                    "text": "Open Terminal and check that Node.js installed:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "node --version"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "steps": {
+        "blocks": [
+          {
+            "list": [
+              {
+                "text": "Open your terminal."
+              },
+              {
+                "text": "This command installs Marp CLI so you can use the `marp` command in any folder:",
+                "code": {
+                  "lang": "bash",
+                  "text": "npm install -g @marp-team/marp-cli"
+                }
+              },
+              {
+                "text": "In a folder of your choice, create a plain-text file named `slide-deck.md`. Paste in this sample text:",
+                "code": {
+                  "lang": "markdown",
+                  "text": "# My First Marp Slides\n\nWelcome to my presentation.\n\n---\n\n## Second slide\n\nThis is the second slide."
+                }
+              },
+              {
+                "text": "In your terminal, go to that folder: type `cd` and a space, drag the folder into the terminal window, then press Enter."
+              },
+              {
+                "text": "This command turns `slide-deck.md` into `slide-deck.html` in the same folder:",
+                "code": {
+                  "lang": "bash",
+                  "text": "marp slide-deck.md"
+                }
+              },
+              {
+                "text": "This command makes a PDF of your slides:",
+                "code": {
+                  "lang": "bash",
+                  "text": "marp --pdf slide-deck.md"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "text": "Open `slide-deck.md`, change the title to your own topic, then run the HTML or PDF command again.",
+          "code": {
+            "lang": "markdown",
+            "text": "# My Topic\n\nWrite your first point here.\n\n---\n\n## Next idea\n\nWrite your second point here."
+          }
+        }
+      ],
+      "safetyNote": "Check the exported slides before sharing them. Do not add HTML, scripts or files from sources you do not trust, because they could run unwanted code or show unsafe content.",
+      "sources": [
+        "Marp CLI on GitHub: https://github.com/marp-team/marp-cli",
+        "Marp official website: https://marp.app/"
+      ]
+    },
+    {
+      "slug": "anki",
+      "tool": "anki",
+      "title": "How to install Anki",
+      "requirements": [
+        "A computer with Windows, macOS or Linux.",
+        "No terminal is needed for the normal desktop installation.",
+        "An AnkiWeb account is optional, but useful if you want to sync your decks between devices."
+      ],
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Anki download page: https://apps.ankiweb.net/"
+                  },
+                  {
+                    "text": "Download the Windows installer."
+                  },
+                  {
+                    "text": "Open the downloaded installer and follow its steps."
+                  },
+                  {
+                    "text": "Open Anki from the Start menu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Anki download page: https://apps.ankiweb.net/"
+                  },
+                  {
+                    "text": "Download the macOS installer."
+                  },
+                  {
+                    "text": "Open the downloaded installer and drag Anki into your Applications folder."
+                  },
+                  {
+                    "text": "Open Anki from Launchpad or Applications."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Anki download page: https://apps.ankiweb.net/"
+                  },
+                  {
+                    "text": "Download the Linux package for your system."
+                  },
+                  {
+                    "text": "Follow the installation instructions on that page."
+                  },
+                  {
+                    "text": "Open Anki from your applications menu."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "list": [
+            {
+              "text": "Open Anki."
+            },
+            {
+              "text": "Click Add at the top of the main window."
+            },
+            {
+              "text": "In the Add window, check the deck shown at the top, then type the question in Front and the answer in Back."
+            },
+            {
+              "text": "Click Add to save the card."
+            }
+          ],
+          "code": {
+            "lang": "text",
+            "text": "Front: What does \"spaced repetition\" mean?\nBack: Reviewing information at increasing time gaps so you remember it for longer."
+          }
+        }
+      ],
+      "safetyNote": "Update Anki before importing decks made by other people. Older versions of Anki had a security problem where a shared deck could run code on your computer. Also check add-ons carefully before installing them, because they can change how Anki works.",
+      "sources": [
+        "Official Anki website: https://apps.ankiweb.net/",
+        "Anki on GitHub: https://github.com/ankitects/anki"
+      ]
     },
     {
       "slug": "zotero",
-      "name": "Zotero",
-      "category": "document-organisation",
-      "description": "Collects, organises, annotates and cites your research sources and PDFs.",
-      "costLabel": "open-source",
-      "costLabelText": "Open-source",
-      "licence": "AGPL-3.0",
-      "officialRepo": "https://github.com/zotero/zotero",
-      "officialSite": "https://www.zotero.org",
-      "lastUpdate": { "date": "2026-11-09", "detail": "latest commit on GitHub" },
-      "safetyNote": "Check imported authors, titles and dates before submitting citations.",
-      "replaces": "EndNote / RefWorks, for reference management"
+      "tool": "zotero",
+      "title": "How to install Zotero",
+      "requirements": [
+        "A computer with Windows, macOS or Linux.",
+        "No terminal is needed for the normal desktop installation.",
+        "A browser such as Firefox, Chrome, Edge or Safari, for the Zotero Connector.",
+        "A Zotero account is optional, but useful for syncing your library between devices."
+      ],
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Zotero download page: https://www.zotero.org/download/"
+                  },
+                  {
+                    "text": "Download the Zotero desktop app for Windows."
+                  },
+                  {
+                    "text": "Open the downloaded installer and follow its steps."
+                  },
+                  {
+                    "text": "On the same page, install the Zotero Connector for your browser."
+                  },
+                  {
+                    "text": "Open Zotero from the Start menu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Zotero download page: https://www.zotero.org/download/"
+                  },
+                  {
+                    "text": "Download the Zotero desktop app for macOS."
+                  },
+                  {
+                    "text": "Open the downloaded file and drag Zotero into your Applications folder."
+                  },
+                  {
+                    "text": "On the same page, install the Zotero Connector for your browser."
+                  },
+                  {
+                    "text": "Open Zotero from Launchpad or Applications."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Zotero download page: https://www.zotero.org/download/"
+                  },
+                  {
+                    "text": "Download the Zotero desktop app for Linux."
+                  },
+                  {
+                    "text": "Follow the installation instructions on that page."
+                  },
+                  {
+                    "text": "On the same page, install the Zotero Connector for your browser."
+                  },
+                  {
+                    "text": "Open Zotero from your applications menu."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "list": [
+            {
+              "text": "Open Zotero."
+            },
+            {
+              "text": "Click the New Item button in the toolbar."
+            },
+            {
+              "text": "Choose Book from the list."
+            },
+            {
+              "text": "Fill in the title, author and date in the item details."
+            }
+          ],
+          "code": {
+            "lang": "text",
+            "text": "Title: A Student Guide to Research\nAuthor: Your Name\nDate: 2026"
+          }
+        }
+      ],
+      "safetyNote": "Before using Zotero citations in schoolwork, check the imported author names, titles, dates and other details. Automatic imports can sometimes be wrong or incomplete.",
+      "sources": [
+        "Official Zotero website: https://www.zotero.org/",
+        "Zotero on GitHub: https://github.com/zotero/zotero"
+      ]
+    },
+    {
+      "slug": "jan",
+      "tool": "jan",
+      "title": "How to install Jan",
+      "requirements": [
+        "A computer with Windows, macOS or Linux.",
+        "No terminal is needed for the normal desktop installation.",
+        "Enough memory (RAM) and storage space for the AI model you choose. Jan's model list (called the Hub) shows whether each model fits your hardware."
+      ],
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Jan website: https://jan.ai/"
+                  },
+                  {
+                    "text": "Download Jan for Windows."
+                  },
+                  {
+                    "text": "Open the downloaded file and follow the installation steps."
+                  },
+                  {
+                    "text": "Open Jan from the Start menu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Jan website: https://jan.ai/"
+                  },
+                  {
+                    "text": "Download Jan for macOS."
+                  },
+                  {
+                    "text": "Open the downloaded file and drag Jan into your Applications folder."
+                  },
+                  {
+                    "text": "Open Jan from Launchpad or Applications."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Jan website: https://jan.ai/"
+                  },
+                  {
+                    "text": "Download the version for your system."
+                  },
+                  {
+                    "text": "Install it using the normal method for your Linux system."
+                  },
+                  {
+                    "text": "Open Jan from your applications menu."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "text": "When you open Jan for the first time, it downloads a default AI model by itself. Wait until it finishes, then you can start chatting."
+          },
+          {
+            "text": "To add another model:",
+            "list": [
+              {
+                "text": "Open the Hub from the left sidebar."
+              },
+              {
+                "text": "Search for a model and choose a small one that Jan says fits your computer."
+              },
+              {
+                "text": "Click Download."
+              },
+              {
+                "text": "When it has finished, choose it from the model selector in a chat."
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "text": "Type this into the chat box and press Enter:",
+          "code": {
+            "lang": "text",
+            "text": "Explain photosynthesis in one simple sentence."
+          }
+        }
+      ],
+      "safetyNote": "Local AI models need enough RAM and storage space. Bigger models can make a normal laptop slow or stop it working properly. If you use Jan's cloud mode, your prompts are sent to an outside service, so do not type private information there.",
+      "sources": [
+        "Official Jan website: https://jan.ai/",
+        "Jan quickstart guide: https://docs.jan.ai/desktop/quickstart",
+        "Jan on GitHub: https://github.com/janhq/jan"
+      ]
+    },
+    {
+      "slug": "ollama",
+      "tool": "ollama",
+      "title": "How to install Ollama",
+      "requirements": [
+        "A computer with Windows, macOS or Linux.",
+        "Enough RAM and storage space for the AI model you choose.",
+        "A terminal, which is a window where you type commands: PowerShell on Windows, Terminal on macOS and Linux."
+      ],
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Ollama download page: https://ollama.com/download"
+                  },
+                  {
+                    "text": "Choose Windows, download the installer and run it."
+                  },
+                  {
+                    "text": "Open PowerShell."
+                  },
+                  {
+                    "text": "This command checks that Ollama is installed:",
+                    "code": {
+                      "lang": "powershell",
+                      "text": "ollama --version"
+                    }
+                  },
+                  {
+                    "text": "This command downloads a small AI model the first time and starts a chat with it:",
+                    "code": {
+                      "lang": "powershell",
+                      "text": "ollama run gemma4:e2b"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Ollama download page: https://ollama.com/download"
+                  },
+                  {
+                    "text": "Choose macOS, download Ollama and install it."
+                  },
+                  {
+                    "text": "Open Terminal."
+                  },
+                  {
+                    "text": "This command checks that Ollama is installed:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "ollama --version"
+                    }
+                  },
+                  {
+                    "text": "This command downloads a small AI model the first time and starts a chat with it:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "ollama run gemma4:e2b"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Ollama download page: https://ollama.com/download"
+                  },
+                  {
+                    "text": "Choose Linux and follow the install instructions shown on that page."
+                  },
+                  {
+                    "text": "Open Terminal."
+                  },
+                  {
+                    "text": "This command checks that Ollama is installed:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "ollama --version"
+                    }
+                  },
+                  {
+                    "text": "This command downloads a small AI model the first time and starts a chat with it:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "ollama run gemma4:e2b"
+                    }
+                  }
+                ]
+              },
+              {
+                "text": "If Ollama says it cannot connect, this command starts it. Leave that window open and use a second Terminal window for the chat:",
+                "code": {
+                  "lang": "bash",
+                  "text": "ollama serve"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "text": "When the model has finished loading, type a question and press Enter. Type `/bye` to leave the chat.",
+          "code": {
+            "lang": "text",
+            "text": "Explain what an open-source licence means in simple words."
+          }
+        }
+      ],
+      "safetyNote": "Keep Ollama's local API private and do not share it on a public network. Update Ollama regularly. Local models need RAM and disk space, and large models can be slow on computers without a strong graphics card. Cloud models send your prompts to Ollama's servers. AI model licences can differ, so check a model's licence before using its output in schoolwork.",
+      "sources": [
+        "Official Ollama download page: https://ollama.com/download",
+        "Ollama quickstart: https://docs.ollama.com/quickstart",
+        "Ollama on GitHub: https://github.com/ollama/ollama"
+      ]
+    },
+    {
+      "slug": "slidev",
+      "tool": "slidev",
+      "title": "How to install Slidev",
+      "requirements": [
+        "Node.js >= 22.12.0. The Slidev guide at https://sli.dev/guide lists this requirement (checked 27 November 2026).",
+        "A terminal, which is a window where you type commands: PowerShell on Windows, Terminal on macOS and Linux.",
+        "No account is needed."
+      ],
+      "requirementsGuide": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js website: https://nodejs.org/"
+                  },
+                  {
+                    "text": "Download the LTS installer."
+                  },
+                  {
+                    "text": "Run the installer and keep the default choices."
+                  },
+                  {
+                    "text": "Open PowerShell and check the version:",
+                    "code": {
+                      "lang": "powershell",
+                      "text": "node --version"
+                    }
+                  },
+                  {
+                    "text": "The number shown must be 22.12.0 or higher."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js website: https://nodejs.org/"
+                  },
+                  {
+                    "text": "Download the LTS installer."
+                  },
+                  {
+                    "text": "Run the installer and keep the default choices."
+                  },
+                  {
+                    "text": "Open Terminal and check the version:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "node --version"
+                    }
+                  },
+                  {
+                    "text": "The number shown must be 22.12.0 or higher."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the official Node.js download page: https://nodejs.org/en/download"
+                  },
+                  {
+                    "text": "Choose Linux and follow the commands shown on that page. Do not use `sudo apt install nodejs`, because it can install an older version than this tool needs."
+                  },
+                  {
+                    "text": "Open Terminal and check the version:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "node --version"
+                    }
+                  },
+                  {
+                    "text": "The number shown must be 22.12.0 or higher."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "steps": {
+        "blocks": [
+          {
+            "list": [
+              {
+                "text": "Open your terminal."
+              },
+              {
+                "text": "Go to the folder where you want to make your presentation. Type `cd` and a space, drag the folder into the terminal window, then press Enter."
+              },
+              {
+                "text": "This command creates a new Slidev presentation project:",
+                "code": {
+                  "lang": "bash",
+                  "text": "npm init slidev"
+                }
+              },
+              {
+                "text": "Answer the questions shown in the terminal."
+              },
+              {
+                "text": "This command starts the live preview:",
+                "code": {
+                  "lang": "bash",
+                  "text": "npm run dev"
+                }
+              },
+              {
+                "text": "Open the web address shown in the terminal, usually `http://localhost:3030`, in your browser."
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "text": "Open the main slides file, usually `slides.md`, and replace what is in it with this:",
+          "code": {
+            "lang": "markdown",
+            "text": "# My Slidev Presentation\n\nMade with Slidev.\n\n---\n\n## Second slide\n\nThis is my second slide."
+          }
+        }
+      ],
+      "safetyNote": "Slidev slides and themes can run JavaScript, which is code that can change what a web page does. Only use themes and packages from sources you trust. Keep the preview private and do not share its local web address with people you do not know.",
+      "sources": [
+        "Slidev guide: https://sli.dev/guide",
+        "Slidev on GitHub: https://github.com/slidevjs/slidev"
+      ]
+    },
+    {
+      "slug": "xournalpp",
+      "tool": "xournalpp",
+      "title": "How to install Xournal++",
+      "requirements": [
+        "A computer with Windows, macOS or Linux.",
+        "No terminal is needed for the normal Windows or macOS installation.",
+        "On Linux, you may need a terminal if you install with a package manager or Flatpak.",
+        "A PDF reader is not required, but Xournal++ can open and mark up PDF files."
+      ],
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the Xournal++ releases page: https://github.com/xournalpp/xournalpp/releases"
+                  },
+                  {
+                    "text": "Download the Windows installer."
+                  },
+                  {
+                    "text": "Open the downloaded installer and follow its steps."
+                  },
+                  {
+                    "text": "Open Xournal++ from the Start menu."
+                  }
+                ]
+              },
+              {
+                "text": "Another way: open PowerShell and run this command, which installs Xournal++ with the Windows package manager:",
+                "code": {
+                  "lang": "powershell",
+                  "text": "winget install -e --id Xournal++.Xournal++"
+                }
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Go to the Xournal++ releases page: https://github.com/xournalpp/xournalpp/releases"
+                  },
+                  {
+                    "text": "Download the macOS release."
+                  },
+                  {
+                    "text": "Move the app into your Applications folder."
+                  },
+                  {
+                    "text": "Open Xournal++ from Launchpad or Applications."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Open Terminal."
+                  },
+                  {
+                    "text": "On Debian, Ubuntu and systems based on them, this command installs Xournal++ from your system's software repositories:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "sudo apt install xournalpp"
+                    }
+                  },
+                  {
+                    "text": "On Fedora, use this command:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "sudo dnf install xournalpp"
+                    }
+                  },
+                  {
+                    "text": "On openSUSE, use this command:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "sudo zypper in xournalpp"
+                    }
+                  },
+                  {
+                    "text": "If your Linux system supports Flatpak, this command installs the Flathub version:",
+                    "code": {
+                      "lang": "bash",
+                      "text": "flatpak install flathub com.github.xournalpp.xournalpp"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tryIt": [
+        {
+          "list": [
+            {
+              "text": "Open Xournal++. It starts with an empty page."
+            },
+            {
+              "text": "Pick the pen tool in the toolbar and write your name."
+            },
+            {
+              "text": "Save the file as `my-notes.xopp`."
+            }
+          ],
+          "code": {
+            "lang": "text",
+            "text": "My first Xournal++ note"
+          }
+        }
+      ],
+      "safetyNote": "Keep the linked source PDF files in the same folder as your `.xopp` files. Xournal++ does not embed PDFs into the `.xopp` file by default, so the background can disappear if the PDF is moved or deleted. Save an editable original before exporting your notes to PDF, PNG or another format.",
+      "sources": [
+        "Xournal++ on GitHub: https://github.com/xournalpp/xournalpp",
+        "Xournal++ website: https://xournalpp.github.io/"
+      ]
+    },
+    {
+      "slug": "joplin",
+      "tool": "joplin",
+      "title": "How to install Joplin",
+      "requirements": [
+        "A Windows or macOS computer. Joplin has a separate download for each.",
+        "No coding or self-hosting required."
+      ],
+      "requirementsGuide": {
+        "blocks": [
+          {
+            "list": [
+              {
+                "text": "There is nothing else to install first. The Joplin installer is all you need."
+              }
+            ]
+          }
+        ]
+      },
+      "steps": {
+        "platforms": [
+          {
+            "os": "Windows",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Open Joplin's official install page.",
+                    "link": {
+                      "label": "Joplin install page",
+                      "url": "https://joplinapp.org/help/install/"
+                    }
+                  },
+                  {
+                    "text": "Find the Windows download and click the installer. Its file name starts with Joplin-Setup and ends in .exe."
+                  },
+                  {
+                    "text": "Open the downloaded file and follow the steps on screen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "macOS",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Open Joplin's official install page.",
+                    "link": {
+                      "label": "Joplin install page",
+                      "url": "https://joplinapp.org/help/install/"
+                    }
+                  },
+                  {
+                    "text": "Find the macOS downloads. There are two .dmg files."
+                  },
+                  {
+                    "text": "If your Mac has an Apple Silicon (M1) chip, download the file with arm64 in its name."
+                  },
+                  {
+                    "text": "If your Mac does not have that chip, download the other .dmg file."
+                  },
+                  {
+                    "text": "Open the downloaded file and follow the steps on screen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "os": "Linux",
+            "blocks": [
+              {
+                "list": [
+                  {
+                    "text": "Please follow Joplin's official Linux instructions on its install page.",
+                    "link": {
+                      "label": "Joplin install page",
+                      "url": "https://joplinapp.org/help/install/"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Joplin install page (official docs)",
+          "url": "https://joplinapp.org/help/install/"
+        }
+      ]
     }
   ]
 }

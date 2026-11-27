@@ -1,70 +1,114 @@
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, ShieldAlert } from "lucide-react"
 
 import { CodeBox } from "@/components/code-box"
 import { OutLink } from "@/components/labels"
+import { RichText } from "@/components/rich-text"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { Separator } from "@/components/ui/separator"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { Guide, GuideBlock, GuideStep } from "@/data"
+import { guessOperatingSystem, type Block, type Code, type Guide, type Item, type Platform, type Section } from "@/data"
 
-function Steps({ steps }: { steps: GuideStep[] }) {
+function copyLabel(code: Code) {
+  return code.lang === "markdown" || code.lang === "text" ? "Copy text" : "Copy command"
+}
+
+function Steps({ items }: { items: Item[] }) {
   return (
-    <ol className="list-decimal space-y-3 pl-5 text-sm">
-      {steps.map((step) => (
-        <li key={step.text} className="space-y-2 pl-1">
-          <p>{step.text}</p>
-          {step.link && <OutLink href={step.link.url}>{step.link.label}</OutLink>}
-          {step.command && <CodeBox command={step.command} />}
-          {step.screenshot && (
-            <div className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
-              Screenshot to add: {step.screenshot}
-            </div>
-          )}
+    <ol className="list-decimal space-y-3 pl-5">
+      {items.map((item, index) => (
+        <li key={index} className="space-y-2 pl-1">
+          <p>
+            <RichText text={item.text} />
+          </p>
+          {item.link && <OutLink href={item.link.url}>{item.link.label}</OutLink>}
+          {item.code && <CodeBox text={item.code.text} label={copyLabel(item.code)} />}
         </li>
       ))}
     </ol>
   )
 }
 
-function Block({ block }: { block: GuideBlock }) {
-  if (!block.platforms) return <Steps steps={block.steps ?? []} />
-
+function Blocks({ blocks }: { blocks: Block[] }) {
   return (
-    <Tabs defaultValue={block.platforms[0].os} className="gap-3">
-      <TabsList>
-        {block.platforms.map((platform) => (
-          <TabsTrigger key={platform.os} value={platform.os}>
+    <div className="space-y-4">
+      {blocks.map((block, index) => (
+        <div key={index} className="space-y-2">
+          {block.text && (
+            <p>
+              <RichText text={block.text} />
+            </p>
+          )}
+          {block.list && <Steps items={block.list} />}
+          {block.code && <CodeBox text={block.code.text} label={copyLabel(block.code)} />}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function OsTabs({ platforms }: { platforms: Platform[] }) {
+  const guess = guessOperatingSystem()
+  const first = platforms.some((platform) => platform.os === guess) ? guess : platforms[0].os
+  return (
+    <Tabs defaultValue={first} className="gap-3">
+      <TabsList className="group-data-horizontal/tabs:h-11">
+        {platforms.map((platform) => (
+          <TabsTrigger key={platform.os} value={platform.os} className="px-3">
             {platform.os}
           </TabsTrigger>
         ))}
       </TabsList>
-      {block.platforms.map((platform) => (
+      {platforms.map((platform) => (
         <TabsContent key={platform.os} value={platform.os}>
-          <Steps steps={platform.steps} />
+          <Blocks blocks={platform.blocks} />
         </TabsContent>
       ))}
     </Tabs>
   )
 }
 
-export function InstallGuide({ guide }: { guide: Guide }) {
+function SectionView({ section }: { section: Section }) {
   return (
-    <section aria-labelledby="guide-heading" className="space-y-5">
-      <Separator />
-      <h2 id="guide-heading" className="text-lg font-semibold">
-        {guide.title}
-      </h2>
+    <div className="space-y-5">
+      {section.blocks && <Blocks blocks={section.blocks} />}
+      {section.platforms && <OsTabs platforms={section.platforms} />}
+      {section.after && <Blocks blocks={section.after} />}
+    </div>
+  )
+}
 
-      <Collapsible className="space-y-3">
+function Requirements({ guide }: { guide: Guide }) {
+  const list = (
+    <ul className="list-disc space-y-1 pl-5">
+      {guide.requirements.map((requirement) => (
+        <li key={requirement}>
+          <RichText text={requirement} />
+        </li>
+      ))}
+    </ul>
+  )
+
+  if (!guide.requirementsGuide) {
+    return (
+      <section aria-labelledby="requirements-heading" className="space-y-3">
+        <h2 id="requirements-heading" className="text-lg font-semibold">
+          Requirements
+        </h2>
+        {list}
+      </section>
+    )
+  }
+
+  return (
+    <Collapsible asChild>
+      <section aria-labelledby="requirements-heading" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold">Requirements</h3>
+          <h2 id="requirements-heading" className="text-lg font-semibold">
+            Requirements
+          </h2>
           <CollapsibleTrigger asChild>
-            <Button type="button" variant="outline" size="sm" className="group">
+            <Button type="button" variant="outline" className="group h-10 px-3">
               How to install the requirements
               <ChevronDown
                 aria-hidden="true"
@@ -73,26 +117,69 @@ export function InstallGuide({ guide }: { guide: Guide }) {
             </Button>
           </CollapsibleTrigger>
         </div>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {guide.requirements.map((requirement) => (
-            <li key={requirement}>{requirement}</li>
-          ))}
-        </ul>
+        {list}
         <CollapsibleContent>
           <div className="rounded-lg border p-4">
-            <Block block={guide.requirementsGuide} />
+            <SectionView section={guide.requirementsGuide} />
           </div>
         </CollapsibleContent>
-      </Collapsible>
+      </section>
+    </Collapsible>
+  )
+}
 
-      <div className="space-y-3">
-        <h3 className="font-semibold">Steps</h3>
-        <Block block={guide} />
-      </div>
+/** One layout for every guide: requirements, steps, try it, safety note, sources. */
+export function GuideView({ guide }: { guide: Guide }) {
+  return (
+    <div className="space-y-8 text-sm leading-relaxed sm:text-base">
+      <Requirements guide={guide} />
 
-      <p className="text-sm">
-        Source: <OutLink href={guide.source.url}>{guide.source.label}</OutLink>
-      </p>
-    </section>
+      <section aria-labelledby="steps-heading" className="space-y-3">
+        <h2 id="steps-heading" className="text-lg font-semibold">
+          Steps
+        </h2>
+        <SectionView section={guide.steps} />
+      </section>
+
+      {guide.tryIt && (
+        <section aria-labelledby="try-heading" className="space-y-3">
+          <h2 id="try-heading" className="text-lg font-semibold">
+            Try it
+          </h2>
+          <Blocks blocks={guide.tryIt} />
+        </section>
+      )}
+
+      {guide.safetyNote && (
+        <Alert>
+          <ShieldAlert aria-hidden="true" />
+          <AlertTitle>
+            <h2>Safety note</h2>
+          </AlertTitle>
+          <AlertDescription>
+            <p>
+              <RichText text={guide.safetyNote} />
+            </p>
+          </AlertDescription>
+        </Alert>
+      )}
+
+      <section aria-labelledby="source-heading" className="space-y-3">
+        <h2 id="source-heading" className="text-lg font-semibold">
+          Source
+        </h2>
+        <ul className="list-disc space-y-1 pl-5">
+          {guide.sources.map((source) => (
+            <li key={typeof source === "string" ? source : source.url}>
+              {typeof source === "string" ? (
+                <RichText text={source} />
+              ) : (
+                <OutLink href={source.url}>{source.label}</OutLink>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

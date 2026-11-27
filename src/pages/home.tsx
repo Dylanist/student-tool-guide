@@ -1,9 +1,12 @@
-import type { ReactNode } from "react"
-import { Link } from "react-router-dom"
+import { useState, type FormEvent, type ReactNode } from "react"
+import { Link, useNavigate } from "react-router-dom"
 
-import { CautionBadge, CostBadge } from "@/components/labels"
+import { LabelChip } from "@/components/labels"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { categories, getToolsInCategory } from "@/data"
+import { Input } from "@/components/ui/input"
+import { categories, getToolsInCategory, tools } from "@/data"
 
 function LabelRow({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
@@ -15,15 +18,40 @@ function LabelRow({ label, children }: { label: ReactNode; children: ReactNode }
 }
 
 export function HomePage() {
+  const navigate = useNavigate()
+  const [query, setQuery] = useState("")
+
+  function search(event: FormEvent) {
+    event.preventDefault()
+    const words = query.trim()
+    navigate(words ? `/tools?q=${encodeURIComponent(words)}` : "/tools")
+  }
+
   return (
     <div className="space-y-8">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold">Student tool guide</h1>
-        <p>
-          A curated, plain-English archive of free, open-source and selected free
-          proprietary tools for students.
-        </p>
+        <p>Free and open-source tools for students, explained in plain English.</p>
       </div>
+
+      <form role="search" onSubmit={search} className="space-y-1.5">
+        <label htmlFor="home-search" className="text-sm font-medium">
+          Search all {tools.length} tools by name or by what they do
+        </label>
+        <div className="flex gap-2">
+          <Input
+            id="home-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            autoComplete="off"
+            className="h-10"
+          />
+          <Button type="submit" className="h-10 px-4">
+            Search
+          </Button>
+        </div>
+      </form>
 
       <section aria-labelledby="categories-heading" className="space-y-3">
         <h2 id="categories-heading" className="text-lg font-semibold">
@@ -40,7 +68,10 @@ export function HomePage() {
               >
                 <Card size="sm" className="h-full transition-colors hover:bg-muted/50">
                   <CardHeader>
-                    <CardTitle>{category.name}</CardTitle>
+                    <CardTitle>
+                      {category.name}{" "}
+                      <span className="font-normal text-muted-foreground">({items.length})</span>
+                    </CardTitle>
                   </CardHeader>
                   <CardContent className="text-sm text-muted-foreground">
                     {items.map((tool) => tool.name).join(", ")}
@@ -61,26 +92,25 @@ export function HomePage() {
           </CardHeader>
           <CardContent>
             <dl className="space-y-2 text-sm">
-              <LabelRow
-                label={<CostBadge tool={{ costLabel: "open-source", costLabelText: "Open-source" }} />}
-              >
-                The code is public under an open-source licence.
+              <LabelRow label={<LabelChip label="keep" />}>The tool passed my checks.</LabelRow>
+              <LabelRow label={<LabelChip label="caution" />}>
+                Useful, but it has a catch. Read its safety note first.
               </LabelRow>
               <LabelRow
-                label={<CostBadge tool={{ costLabel: "freemium", costLabelText: "Freemium / paid features" }} />}
+                label={<Badge className="h-6 border-transparent bg-label-open px-2.5 text-foreground">Green licence</Badge>}
               >
-                Free to start, but some features need payment.
+                An open-source licence.
               </LabelRow>
               <LabelRow
-                label={<CostBadge tool={{ costLabel: "proprietary", costLabelText: "Proprietary" }} />}
+                label={<Badge className="h-6 border-transparent bg-label-paid px-2.5 text-foreground">Blue licence</Badge>}
               >
-                Free to use, but the code is not open.
+                Free to start, but it has paid features or a company licence.
               </LabelRow>
-              <LabelRow label={<CautionBadge />}>
-                Useful, but read the warning on its page first.
+              <LabelRow label={<Badge variant="secondary" className="h-6 px-2.5">Last update</Badge>}>
+                The date of the tool's latest update that I found.
               </LabelRow>
-              <LabelRow label={<span className="font-medium">Last update</span>}>
-                The latest release or commit on the tool's official GitHub repo.
+              <LabelRow label={<span className="font-medium">Free alternative to</span>}>
+                A paid tool that this free tool can replace.
               </LabelRow>
             </dl>
           </CardContent>
