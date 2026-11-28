@@ -47,7 +47,20 @@
       "label": "keep",
       "labelReason": "Practical Notion alternative; check required features.",
       "replaces": "Notion",
-      "officialLink": "https://github.com/AppFlowy-IO/AppFlowy"
+      "officialLink": "https://github.com/AppFlowy-IO/AppFlowy",
+      "quickStart": {
+        "requirements": [
+          "Windows, macOS or Linux. The AppFlowy README offers a desktop download for all three."
+        ],
+        "fallback": {
+          "label": "AppFlowy downloads",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases"
+        },
+        "sources": [
+          "AppFlowy README: https://github.com/AppFlowy-IO/AppFlowy",
+          "AppFlowy downloads: https://github.com/AppFlowy-IO/AppFlowy/releases"
+        ]
+      }
     },
     {
       "slug": "logseq",
@@ -66,7 +79,36 @@
       "safetyNote": "Back up notes before beta testing or migration; review plugins before installing.",
       "label": "caution",
       "labelReason": "Useful, but choose the version carefully.",
-      "officialLink": "https://github.com/logseq"
+      "officialLink": "https://github.com/logseq",
+      "quickStart": {
+        "requirements": [
+          "A computer for the desktop app (sheet: \"Download desktop release\")."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Download the latest version of Logseq from the official releases page: https://github.com/logseq/logseq/releases/latest"
+                },
+                {
+                  "text": "Check whether you are downloading the database beta or the file-based version."
+                },
+                {
+                  "text": "Install Logseq on your device and open it."
+                },
+                {
+                  "text": "Start writing."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Logseq README: https://github.com/logseq/logseq",
+          "Logseq releases: https://github.com/logseq/logseq/releases/latest"
+        ]
+      }
     },
     {
       "slug": "joplin",
@@ -107,7 +149,21 @@
       "label": "caution",
       "labelReason": "Worth keeping for advanced linked notes, but follow its workspace/sync rules and check paid-feature requirements before relying on it across devices.",
       "replaces": "Notion",
-      "officialLink": "https://github.com/siyuan-note/siyuan"
+      "officialLink": "https://github.com/siyuan-note/siyuan",
+      "quickStart": {
+        "requirements": [
+          "A desktop or mobile device. Docker is not needed for normal use."
+        ],
+        "note": "The SiYuan README recommends installing from an app store where you can, so updates are easy.",
+        "fallback": {
+          "label": "SiYuan download page",
+          "url": "https://b3log.org/siyuan/en/download.html"
+        },
+        "sources": [
+          "SiYuan README: https://github.com/siyuan-note/siyuan",
+          "SiYuan download page: https://b3log.org/siyuan/en/download.html"
+        ]
+      }
     },
     {
       "slug": "trilium-notes",
@@ -127,7 +183,39 @@
       "label": "keep",
       "labelReason": "Useful for a large, linked personal knowledge base.",
       "replaces": "Evernote",
-      "officialLink": "https://github.com/TriliumNext/Trilium"
+      "officialLink": "https://github.com/TriliumNext/Trilium",
+      "quickStart": {
+        "requirements": [
+          "Windows, macOS or Linux for the desktop app (Trilium README).",
+          "A server is optional, and only needed for sync."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the latest release page: https://github.com/TriliumNext/Trilium/releases/latest"
+                },
+                {
+                  "text": "Download the binary release for your platform."
+                },
+                {
+                  "text": "Unzip the package and run the `trilium` executable."
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "On Linux, the Trilium README says to use your distribution's own package if it has one."
+            }
+          ]
+        },
+        "sources": [
+          "Trilium README: https://github.com/TriliumNext/Trilium",
+          "Trilium setup docs: https://docs.triliumnotes.org/user-guide/setup"
+        ]
+      }
     },
     {
       "slug": "anki",
@@ -167,7 +255,34 @@
       "safetyNote": "Back up Markdown files. Cloud grammar checks can send text externally; review settings before sensitive writing.",
       "label": "keep",
       "labelReason": "Good for academic Markdown writing and citations.",
-      "officialLink": "https://github.com/Zettlr/Zettlr"
+      "officialLink": "https://github.com/Zettlr/Zettlr",
+      "quickStart": {
+        "requirements": [
+          "macOS, Windows or Linux. The Zettlr README says: \"Currently supported are macOS, Windows, and most Linux distributions.\"",
+          "LaTeX, but only for some PDF exports."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the official download page: https://www.zettlr.com/download/"
+                },
+                {
+                  "text": "Download the latest release for your system."
+                },
+                {
+                  "text": "Install it as you would any other app."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Zettlr README: https://github.com/Zettlr/Zettlr",
+          "Zettlr download page: https://www.zettlr.com/download/"
+        ]
+      }
     },
     {
       "slug": "marp",
@@ -230,7 +345,31 @@
       "label": "keep",
       "labelReason": "Flexible browser slides if comfortable editing files.",
       "library": true,
-      "officialLink": "https://github.com/hakimel/reveal.js"
+      "officialLink": "https://github.com/hakimel/reveal.js",
+      "quickStart": {
+        "requirements": [
+          "A web browser. The reveal.js installation page says the basic setup \"only requires that you have a web browser\" (checked on 28 November 2026).",
+          "Node.js, only for the full setup. The same page says: \"Install Node.js (20.19.0 or later)\"."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Download the latest reveal.js version: https://github.com/hakimel/reveal.js/archive/master.zip"
+                },
+                {
+                  "text": "Unzip and replace the example contents in index.html with your own."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "reveal.js installation page: https://revealjs.com/installation",
+          "reveal.js on GitHub: https://github.com/hakimel/reveal.js"
+        ]
+      }
     },
     {
       "slug": "presenton",
@@ -249,7 +388,20 @@
       "label": "caution",
       "labelReason": "Useful drafts, not finished research.",
       "replaces": "Gamma",
-      "officialLink": "https://github.com/presenton/presenton"
+      "officialLink": "https://github.com/presenton/presenton",
+      "quickStart": {
+        "requirements": [
+          "Mac, Windows or Linux for the desktop app. The Presenton README says: \"Download Desktop App (Mac, Windows & Linux)\"."
+        ],
+        "fallback": {
+          "label": "Presenton download page",
+          "url": "https://presenton.ai/download"
+        },
+        "sources": [
+          "Presenton README: https://github.com/presenton/presenton",
+          "Presenton download page: https://presenton.ai/download"
+        ]
+      }
     },
     {
       "slug": "impress-js",
@@ -270,7 +422,30 @@
       "labelReason": "Good for zoomable storytelling; more manual setup.",
       "replaces": "Prezi",
       "library": true,
-      "officialLink": "https://github.com/impress/impress.js"
+      "officialLink": "https://github.com/impress/impress.js",
+      "quickStart": {
+        "requirements": [
+          "A modern web browser."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Download the latest stable release from the impress.js Releases page: https://github.com/impress/impress.js/releases"
+                },
+                {
+                  "text": "Edit the HTML and CSS, then open it in a modern browser."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "impress.js README: https://github.com/impress/impress.js",
+          "impress.js Getting Started guide: https://github.com/impress/impress.js/blob/master/GettingStarted.md"
+        ]
+      }
     },
     {
       "slug": "patzilla",
@@ -289,7 +464,21 @@
       "safetyNote": "Data sources may need credentials or paid access; results do not establish patent clearance.",
       "label": "caution",
       "labelReason": "Specialist setup and research skills needed.",
-      "officialLink": "https://github.com/ip-tools/patzilla"
+      "officialLink": "https://github.com/ip-tools/patzilla",
+      "quickStart": {
+        "requirements": [
+          "Some experience with Python or Docker. The PatZilla README says setup \"is quite easy if you are familiar with Python or Docker.\"",
+          "Patent-data services, which you set up yourself."
+        ],
+        "fallback": {
+          "label": "PatZilla install docs",
+          "url": "https://patzilla.readthedocs.io/install/"
+        },
+        "sources": [
+          "PatZilla README: https://github.com/ip-tools/patzilla",
+          "PatZilla install docs: https://patzilla.readthedocs.io/install/"
+        ]
+      }
     },
     {
       "slug": "piq",
@@ -308,7 +497,31 @@
       "safetyNote": "Avoid submitting confidential inventions without checking data policy; manually review results.",
       "label": "caution",
       "labelReason": "Useful starting point, not a definitive patent assessment.",
-      "officialLink": "https://github.com/pqaidevteam/pqai"
+      "officialLink": "https://github.com/pqaidevteam/pqai",
+      "quickStart": {
+        "noInstall": "No install needed",
+        "requirements": [
+          "A web browser."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the Piq web app: https://search.projectpq.ai"
+                },
+                {
+                  "text": "Run a prior-art search there."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "PQAI README: https://github.com/pqaidevteam/pqai",
+          "Piq web app: https://search.projectpq.ai"
+        ]
+      }
     },
     {
       "slug": "jabref",
@@ -327,7 +540,20 @@
       "safetyNote": "Check imported metadata and back up your .bib files. Use stable rather than beta builds for coursework.",
       "label": "keep",
       "labelReason": "Especially useful for BibTeX and LaTeX research.",
-      "officialLink": "https://github.com/JabRef/jabref"
+      "officialLink": "https://github.com/JabRef/jabref",
+      "quickStart": {
+        "requirements": [
+          "A computer for the desktop app. The browser extension is optional."
+        ],
+        "fallback": {
+          "label": "JabRef installation guide",
+          "url": "https://docs.jabref.org/installation"
+        },
+        "sources": [
+          "JabRef README: https://github.com/JabRef/jabref",
+          "JabRef installation guide: https://docs.jabref.org/installation"
+        ]
+      }
     },
     {
       "slug": "kiwix",
@@ -346,7 +572,21 @@
       "safetyNote": "Download offline archives (ZIM files) only from trusted sources. They are snapshots and don't update automatically.",
       "label": "keep",
       "labelReason": "Useful when internet access is limited.",
-      "officialLink": "https://github.com/kiwix/kiwix-desktop"
+      "officialLink": "https://github.com/kiwix/kiwix-desktop",
+      "quickStart": {
+        "requirements": [
+          "Windows or Linux for Kiwix Desktop. Other systems use separate Kiwix apps.",
+          "ZIM files, which hold the offline websites you want to read."
+        ],
+        "fallback": {
+          "label": "Kiwix apps and downloads",
+          "url": "https://kiwix.org/en/applications/"
+        },
+        "sources": [
+          "Kiwix Desktop README: https://github.com/kiwix/kiwix-desktop",
+          "Kiwix apps and downloads: https://kiwix.org/en/applications/"
+        ]
+      }
     },
     {
       "slug": "searxng",
@@ -365,7 +605,31 @@
       "safetyNote": "A public instance's operator can see your queries. Self-hosting reduces that trust requirement. It is not a VPN or an anonymity guarantee.",
       "label": "caution",
       "labelReason": "Privacy depends on the instance and its configuration.",
-      "officialLink": "https://github.com/searxng/searxng"
+      "officialLink": "https://github.com/searxng/searxng",
+      "quickStart": {
+        "noInstall": "No install needed",
+        "requirements": [
+          "A web browser."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open searx.space, the list of public SearXNG instances: https://searx.space/"
+                },
+                {
+                  "text": "Choose an instance you trust and search from it."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "SearXNG docs: https://docs.searxng.org/",
+          "Public instances: https://searx.space/"
+        ]
+      }
     },
     {
       "slug": "hypothesis",
@@ -384,7 +648,40 @@
       "safetyNote": "Choose private notes or a restricted group before commenting on sensitive material. Public annotations can be read by anyone.",
       "label": "keep",
       "labelReason": "Useful for collaborative reading. Check who can see a note before you post it.",
-      "officialLink": "https://github.com/hypothesis/client"
+      "officialLink": "https://github.com/hypothesis/client",
+      "quickStart": {
+        "noInstall": "No app to install. You add Hypothesis to your browser.",
+        "requirements": [
+          "A free Hypothesis account.",
+          "Chrome, or another Chromium-based browser. The Hypothesis start page names Brave, Vivaldi and Microsoft Edge."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the Hypothesis start page: https://web.hypothes.is/start/"
+                },
+                {
+                  "text": "Sign up for a free account."
+                },
+                {
+                  "text": "Install the Hypothesis Chrome extension from the Chrome Web Store."
+                }
+              ]
+            }
+          ]
+        },
+        "firstTry": [
+          {
+            "text": "Go to any page or document in your browser with the Hypothesis extension turned on. Select the content you want to annotate, and a window will open on the right side of the browser."
+          }
+        ],
+        "sources": [
+          "Hypothesis start page: https://web.hypothes.is/start/",
+          "Hypothesis client on GitHub: https://github.com/hypothesis/client"
+        ]
+      }
     },
     {
       "slug": "paperless-ngx",
@@ -403,7 +700,21 @@
       "safetyNote": "Documents are stored unencrypted by the app. Use a trusted host, disk encryption and backups; never put confidential files in public demo.",
       "label": "caution",
       "labelReason": "Useful archive if you can maintain a private server.",
-      "officialLink": "https://github.com/paperless-ngx/paperless-ngx"
+      "officialLink": "https://github.com/paperless-ngx/paperless-ngx",
+      "quickStart": {
+        "requirements": [
+          "Docker and Docker Compose. The Paperless-ngx setup docs say: \"Docker and Docker Compose must be installed.\"",
+          "Storage, an account and an OCR language to set up."
+        ],
+        "fallback": {
+          "label": "Paperless-ngx setup docs",
+          "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/setup.md"
+        },
+        "sources": [
+          "Paperless-ngx README: https://github.com/paperless-ngx/paperless-ngx",
+          "Paperless-ngx setup docs: https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/setup.md"
+        ]
+      }
     },
     {
       "slug": "zotero",
@@ -443,7 +754,20 @@
       "safetyNote": "Keep updated: crafted e-books and exposed Content servers have had security flaws. Trust plugins; back up the library.",
       "label": "keep",
       "labelReason": "Strong e-book management and format conversion.",
-      "officialLink": "https://github.com/kovidgoyal/calibre"
+      "officialLink": "https://github.com/kovidgoyal/calibre",
+      "quickStart": {
+        "requirements": [
+          "Windows, macOS or Linux. No server is needed."
+        ],
+        "fallback": {
+          "label": "Calibre download page",
+          "url": "https://calibre-ebook.com/download"
+        },
+        "sources": [
+          "Calibre on GitHub: https://github.com/kovidgoyal/calibre",
+          "Calibre download page: https://calibre-ebook.com/download"
+        ]
+      }
     },
     {
       "slug": "ocrmypdf",
@@ -462,7 +786,78 @@
       "label": "keep",
       "labelReason": "If you frequently use scanned documents.",
       "replaces": "Adobe Acrobat Pro",
-      "officialLink": "https://github.com/ocrmypdf/OCRmyPDF"
+      "officialLink": "https://github.com/ocrmypdf/OCRmyPDF",
+      "quickStart": {
+        "requirements": [
+          "Ghostscript and Tesseract OCR. The OCRmyPDF README says it \"requires external program installations of Ghostscript and Tesseract OCR.\"",
+          "A terminal. On Windows, the README lists the Windows Subsystem for Linux (WSL)."
+        ],
+        "steps": {
+          "platforms": [
+            {
+              "os": "Windows",
+              "blocks": [
+                {
+                  "text": "In the Windows Subsystem for Linux (WSL), this command installs OCRmyPDF:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "apt install ocrmypdf"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "macOS",
+              "blocks": [
+                {
+                  "text": "With Homebrew, this command installs OCRmyPDF:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "brew install ocrmypdf"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "Linux",
+              "blocks": [
+                {
+                  "text": "On Debian or Ubuntu, this command installs OCRmyPDF:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "apt install ocrmypdf"
+                  }
+                },
+                {
+                  "text": "On Fedora, use this command:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "dnf install ocrmypdf"
+                  }
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "For other systems, see the OCRmyPDF installation page: https://ocrmypdf.readthedocs.io/en/latest/installation.html"
+            }
+          ]
+        },
+        "firstTry": [
+          {
+            "text": "This command adds a searchable text layer to `input.pdf` and saves the result as `output.pdf`:",
+            "code": {
+              "lang": "bash",
+              "text": "ocrmypdf --output-type pdfa input.pdf output.pdf"
+            }
+          }
+        ],
+        "sources": [
+          "OCRmyPDF README: https://github.com/ocrmypdf/OCRmyPDF",
+          "OCRmyPDF installation page: https://ocrmypdf.readthedocs.io/en/latest/installation.html"
+        ]
+      }
     },
     {
       "slug": "xournalpp",
@@ -543,7 +938,27 @@
       "label": "keep",
       "labelReason": "Accessible local chat; model quality and hardware limits apply.",
       "replaces": "Some Paid AI-Chats",
-      "officialLink": "https://github.com/nomic-ai/gpt4all"
+      "officialLink": "https://github.com/nomic-ai/gpt4all",
+      "quickStart": {
+        "requirements": [
+          "Windows or Linux: the GPT4All README says these builds \"require Intel Core i3 2nd Gen / AMD Bulldozer, or better.\"",
+          "macOS: the README says \"The macOS build requires Monterey 12.6 or newer.\"",
+          "No special graphics card is needed."
+        ],
+        "fallback": {
+          "label": "GPT4All quickstart",
+          "url": "https://docs.gpt4all.io/gpt4all_desktop/quickstart.html"
+        },
+        "firstTry": [
+          {
+            "text": "Click + Add Model and download a model. The GPT4All quickstart recommends starting with Llama 3."
+          }
+        ],
+        "sources": [
+          "GPT4All README: https://github.com/nomic-ai/gpt4all",
+          "GPT4All quickstart: https://docs.gpt4all.io/gpt4all_desktop/quickstart.html"
+        ]
+      }
     },
     {
       "slug": "librechat",
@@ -563,7 +978,22 @@
       "label": "caution",
       "labelReason": "Flexible interface, but self-hosting needs maintenance.",
       "replaces": "Some Paid AI-Chats",
-      "officialLink": "https://github.com/danny-avila/LibreChat"
+      "officialLink": "https://github.com/danny-avila/LibreChat",
+      "quickStart": {
+        "requirements": [
+          "A computer you can set up a web app on. The LibreChat docs say: \"It is a self-hosted web app, not a desktop installer.\"",
+          "Docker Compose (recommended).",
+          "API keys or credentials for the AI services you want to use."
+        ],
+        "fallback": {
+          "label": "LibreChat local installation docs",
+          "url": "https://www.librechat.ai/docs/local"
+        },
+        "sources": [
+          "LibreChat README: https://github.com/danny-avila/LibreChat",
+          "LibreChat local installation docs: https://www.librechat.ai/docs/local"
+        ]
+      }
     },
     {
       "slug": "open-webui",
@@ -581,7 +1011,46 @@
       "safetyNote": "Secure network access; cloud APIs send data externally. Review tools/plugins before enabling.",
       "label": "caution",
       "labelReason": "More setup than Jan.",
-      "officialLink": "https://github.com/open-webui/open-webui"
+      "officialLink": "https://github.com/open-webui/open-webui",
+      "quickStart": {
+        "requirements": [
+          "Python 3.12. The Open WebUI README says: \"Or install and run with pip (Python 3.12)\" (checked on 28 November 2026).",
+          "A model backend to connect to, such as Ollama.",
+          "A terminal, which is a window where you type commands."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal."
+                },
+                {
+                  "text": "This command installs Open WebUI with pip:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "pip install open-webui"
+                  }
+                },
+                {
+                  "text": "This command starts Open WebUI:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "open-webui serve"
+                  }
+                },
+                {
+                  "text": "Then open http://localhost:8080 in your browser."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Open WebUI README: https://github.com/open-webui/open-webui",
+          "Open WebUI quick start: https://docs.openwebui.com/getting-started/quick-start/"
+        ]
+      }
     },
     {
       "slug": "gluetun",
@@ -600,7 +1069,22 @@
       "safetyNote": "Protect VPN keys; test routing and kill switch. It does not provide a free VPN service.",
       "label": "caution",
       "labelReason": "Useful for Docker users, unnecessary for basic browsing.",
-      "officialLink": "https://github.com/passteque/gluetun"
+      "officialLink": "https://github.com/passteque/gluetun",
+      "quickStart": {
+        "requirements": [
+          "Docker Compose.",
+          "A supported VPN provider or your own VPN server."
+        ],
+        "note": "The Gluetun README points to its wiki, which has setup steps for each VPN provider.",
+        "fallback": {
+          "label": "Gluetun wiki",
+          "url": "https://github.com/qdm12/gluetun-wiki"
+        },
+        "sources": [
+          "Gluetun README: https://github.com/passteque/gluetun",
+          "Gluetun wiki: https://github.com/qdm12/gluetun-wiki"
+        ]
+      }
     },
     {
       "slug": "outline-client",
@@ -619,7 +1103,21 @@
       "safetyNote": "You need a server first, and your traffic is only as private as the server's operator. Keep access keys private. Hosting can cost money.",
       "label": "caution",
       "labelReason": "It needs a server you trust and isn't a ready-made free VPN.",
-      "officialLink": "https://github.com/Jigsaw-Code/outline-apps"
+      "officialLink": "https://github.com/Jigsaw-Code/outline-apps",
+      "quickStart": {
+        "requirements": [
+          "An access key from the person who runs your Outline server.",
+          "A server set up with Outline Manager."
+        ],
+        "fallback": {
+          "label": "Outline get started page",
+          "url": "https://getoutline.org/get-started/"
+        },
+        "sources": [
+          "Outline apps README: https://github.com/Jigsaw-Code/outline-apps",
+          "Outline get started page: https://getoutline.org/get-started/"
+        ]
+      }
     },
     {
       "slug": "keepassxc",
@@ -639,7 +1137,22 @@
       "label": "keep",
       "labelReason": "If you want control over your vault file.",
       "replaces": "1Password",
-      "officialLink": "https://keepassxc.org"
+      "officialLink": "https://keepassxc.org",
+      "quickStart": {
+        "requirements": [
+          "Windows, macOS or Linux (KeePassXC README).",
+          "The browser extension is optional."
+        ],
+        "fallback": {
+          "label": "KeePassXC download page",
+          "url": "https://keepassxc.org/download"
+        },
+        "sources": [
+          "KeePassXC README: https://github.com/keepassxreboot/keepassxc",
+          "KeePassXC download page: https://keepassxc.org/download",
+          "KeePassXC QuickStart Guide: https://keepassxc.org/docs/KeePassXC_GettingStarted.html"
+        ]
+      }
     },
     {
       "slug": "bitwarden",
@@ -658,7 +1171,20 @@
       "label": "keep",
       "labelReason": "Practical default for daily use.",
       "replaces": "1Password",
-      "officialLink": "https://bitwarden.com"
+      "officialLink": "https://bitwarden.com",
+      "quickStart": {
+        "requirements": [
+          "A web browser for the extension and a phone for the mobile app. The desktop app is optional."
+        ],
+        "fallback": {
+          "label": "Bitwarden download page",
+          "url": "https://bitwarden.com/download/"
+        },
+        "sources": [
+          "Bitwarden clients on GitHub: https://github.com/bitwarden/clients",
+          "Bitwarden download page: https://bitwarden.com/download/"
+        ]
+      }
     },
     {
       "slug": "openvpn",
@@ -676,7 +1202,20 @@
       "documentation": "Good",
       "safetyNote": "Profiles can invoke privileged features/scripts. Trust provider/config, protect private keys and install security updates.",
       "label": "caution",
-      "officialLink": "https://github.com/OpenVPN/openvpn"
+      "officialLink": "https://github.com/OpenVPN/openvpn",
+      "quickStart": {
+        "requirements": [
+          "A trusted VPN server profile (an .ovpn file) from your provider."
+        ],
+        "fallback": {
+          "label": "OpenVPN community downloads",
+          "url": "https://openvpn.net/community-downloads/"
+        },
+        "sources": [
+          "OpenVPN README: https://github.com/OpenVPN/openvpn",
+          "OpenVPN community downloads: https://openvpn.net/community-downloads/"
+        ]
+      }
     },
     {
       "slug": "satori",
@@ -697,7 +1236,26 @@
       "labelReason": "For coded graphics, not manual design.",
       "replaces": "Bannerbear",
       "library": true,
-      "officialLink": "https://github.com/vercel/satori"
+      "officialLink": "https://github.com/vercel/satori",
+      "quickStart": {
+        "requirements": [
+          "Node.js. The Satori README says Satori \"can be directly used in browser, Node.js (>= 16), and Web Workers\" (checked on 28 November 2026).",
+          "Font files. The README says: \"You must specify the font if any text is rendered with Satori\"."
+        ],
+        "fallback": {
+          "label": "Satori README",
+          "url": "https://github.com/vercel/satori"
+        },
+        "firstTry": [
+          {
+            "text": "Try Satori in your browser with the Vercel OG Image Playground: https://og-playground.vercel.app/"
+          }
+        ],
+        "sources": [
+          "Satori README: https://github.com/vercel/satori",
+          "Vercel OG Image Playground: https://og-playground.vercel.app/"
+        ]
+      }
     },
     {
       "slug": "remotion",
@@ -717,7 +1275,36 @@
       "labelReason": "Useful for coded videos, not quick manual edits.",
       "replaces": "Adobe After Effects",
       "library": true,
-      "officialLink": "https://remotion.dev"
+      "officialLink": "https://remotion.dev",
+      "quickStart": {
+        "requirements": [
+          "Node.js or Bun. The Remotion docs say: \"To use Remotion, you need at least Node 16 or Bun 1.0.3.\" (checked on 28 November 2026)",
+          "On a Mac, the same page says: \"macOS 15 (Sequoia) or later is required.\"",
+          "Some coding, because you make videos by writing code."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal in the folder where you want your project."
+                },
+                {
+                  "text": "This command creates a new Remotion project from the Hello World template, which the Remotion docs recommend for a first project:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "npx create-video@latest --hello-world"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Remotion README: https://github.com/remotion-dev/remotion",
+          "Remotion docs: https://www.remotion.dev/docs/"
+        ]
+      }
     },
     {
       "slug": "recharts",
@@ -737,7 +1324,34 @@
       "labelReason": "Useful for React projects.",
       "replaces": "Highcharts, for some web-charting tasks.",
       "library": true,
-      "officialLink": "https://github.com/recharts/recharts"
+      "officialLink": "https://github.com/recharts/recharts",
+      "quickStart": {
+        "requirements": [
+          "A React project.",
+          "npm. The Recharts README calls it the easiest and fastest way to get started."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal in your React project folder."
+                },
+                {
+                  "text": "This command installs Recharts and react-is:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "npm install recharts react-is"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Recharts README: https://github.com/recharts/recharts"
+        ]
+      }
     },
     {
       "slug": "mermaid",
@@ -757,7 +1371,40 @@
       "labelReason": "Keep updated; use strict/sandboxed rendering for untrusted diagrams.",
       "replaces": "Lucidchart",
       "library": true,
-      "officialLink": "https://github.com/mermaid-js/mermaid"
+      "officialLink": "https://github.com/mermaid-js/mermaid",
+      "quickStart": {
+        "noInstall": "No install needed",
+        "requirements": [
+          "A web browser."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the Mermaid Live Editor: https://mermaid.live/"
+                },
+                {
+                  "text": "Type your diagram as text. When you change the text, the diagram updates."
+                }
+              ]
+            }
+          ]
+        },
+        "firstTry": [
+          {
+            "text": "Paste this example from the Mermaid README into the editor:",
+            "code": {
+              "lang": "text",
+              "text": "flowchart LR\n\nA[Hard] -->|Text| B(Round)\nB --> C{Decision}\nC -->|One| D[Result 1]\nC -->|Two| E[Result 2]"
+            }
+          }
+        ],
+        "sources": [
+          "Mermaid README: https://github.com/mermaid-js/mermaid",
+          "Mermaid Live Editor: https://mermaid.live/"
+        ]
+      }
     },
     {
       "slug": "diagrams",
@@ -778,7 +1425,40 @@
       "labelReason": "For technical diagrams, not general drawing.",
       "replaces": "Lucidchart",
       "library": true,
-      "officialLink": "https://github.com/mingrammer/diagrams"
+      "officialLink": "https://github.com/mingrammer/diagrams",
+      "quickStart": {
+        "requirements": [
+          "Python 3.9 or higher. The Diagrams README says: \"It requires Python 3.9 or higher, check your Python version first.\" (checked on 28 November 2026)",
+          "Graphviz. The README says you \"need to install Graphviz to use diagrams\"."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Install Graphviz from its official download page: https://graphviz.gitlab.io/download/"
+                },
+                {
+                  "text": "This command installs Diagrams with pip:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "pip install diagrams"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "firstTry": [
+          {
+            "text": "Try Diagrams in your browser first, with no installation: https://diagrams.mingrammer.com/playground/"
+          }
+        ],
+        "sources": [
+          "Diagrams README: https://github.com/mingrammer/diagrams",
+          "Diagrams playground: https://diagrams.mingrammer.com/playground/"
+        ]
+      }
     },
     {
       "slug": "reverse-engineer-anything",
@@ -796,7 +1476,39 @@
       "safetyNote": "Analyse only authorised targets; isolate unknown executables. Model providers may receive analysis results.",
       "label": "caution",
       "labelReason": "Advanced tool, not a beginner app builder.",
-      "officialLink": "https://github.com/morluto/rea"
+      "officialLink": "https://github.com/morluto/rea",
+      "quickStart": {
+        "requirements": [
+          "Node.js and npm (REA README).",
+          "An AI agent for REA to connect to.",
+          "Extra tools, depending on what you want to study."
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal in a trusted folder outside the project you plan to analyze."
+                },
+                {
+                  "text": "This command starts the REA setup:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "npx rea-agents setup"
+                  }
+                },
+                {
+                  "text": "Choose your agent, review and approve the setup plan, then restart your agent."
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "REA README: https://github.com/morluto/rea",
+          "REA get started page: https://rea.tools/get-started/"
+        ]
+      }
     },
     {
       "slug": "artcraft",
@@ -814,7 +1526,20 @@
       "safetyNote": "External model services have separate costs and policies; check uploaded-asset rights.",
       "label": "caution",
       "labelReason": "Open-source app does not mean free generation.",
-      "officialLink": "https://github.com/storytold"
+      "officialLink": "https://github.com/storytold",
+      "quickStart": {
+        "requirements": [
+          "Windows, macOS or Linux. The ArtCraft README lists \"Stable releases for Windows, macOS, and Linux\"."
+        ],
+        "fallback": {
+          "label": "ArtCraft website",
+          "url": "https://getartcraft.com/"
+        },
+        "sources": [
+          "ArtCraft README: https://github.com/storytold/artcraft",
+          "ArtCraft website: https://getartcraft.com/"
+        ]
+      }
     },
     {
       "slug": "video-shotcraft",
@@ -833,7 +1558,36 @@
       "safetyNote": "Review agent commands; anonymise screenshots and check audio credits and Remotion licensing.",
       "label": "caution",
       "labelReason": "Useful with a coding agent; not a standalone editor.",
-      "officialLink": "https://vincentwei1021.github.io/video-shotcraft/library.html"
+      "officialLink": "https://vincentwei1021.github.io/video-shotcraft/library.html",
+      "quickStart": {
+        "requirements": [
+          "Node.js and npm (Video Shotcraft README).",
+          "ffmpeg and ffprobe (Video Shotcraft README).",
+          "An AI coding agent. The README says it is \"Built and tuned for Claude Code and Codex.\""
+        ],
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal."
+                },
+                {
+                  "text": "This command installs the Video Shotcraft skill with the skills tool:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "npx skills add Vincentwei1021/video-shotcraft"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "sources": [
+          "Video Shotcraft README: https://github.com/Vincentwei1021/video-shotcraft",
+          "Video Shotcraft library page: https://vincentwei1021.github.io/video-shotcraft/library.html"
+        ]
+      }
     }
   ],
   "guides": [

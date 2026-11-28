@@ -1,12 +1,13 @@
 import { useEffect } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 
 function navClass({ isActive }: { isActive: boolean }) {
   return cn(
-    "inline-flex min-h-10 items-center rounded-sm text-sm underline-offset-4 hover:underline",
+    "inline-flex min-h-10 items-center rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50",
     isActive ? "font-semibold text-foreground underline" : "text-muted-foreground",
   )
 }
@@ -22,12 +23,15 @@ function SiteHeader() {
   return (
     <header className="border-b">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-4 py-4">
-        <Link to="/" className="w-fit rounded-sm leading-tight">
-          <span className="block font-semibold">
-            Open-Source Research and Digital Curation
-          </span>
-          <span className="block text-sm text-muted-foreground">A Student Guide</span>
-        </Link>
+        <div className="flex items-start justify-between gap-3">
+          <Link to="/" className="w-fit rounded-sm leading-tight">
+            <span className="block font-semibold">
+              Open-Source Research and Digital Curation
+            </span>
+            <span className="block text-sm text-muted-foreground">A Student Guide</span>
+          </Link>
+          <ThemeToggle />
+        </div>
         <nav aria-label="Main" className="-my-1 flex flex-wrap gap-x-5">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={navClass}>

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react"
-import { BookOpen, Link2, ShieldAlert } from "lucide-react"
+import { BookOpen, Link2 } from "lucide-react"
 import { Link, useParams } from "react-router-dom"
 
 import { GitHubMark, LabelChip, LastUpdateChip, LicenceBadge, OutLink } from "@/components/labels"
 import { PromptBox } from "@/components/prompt-box"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { SetupSection } from "@/components/quick-start"
 import { Button } from "@/components/ui/button"
 import { getCategory, getTool } from "@/data"
 import { NotFoundPage } from "@/pages/not-found"
@@ -97,11 +97,7 @@ export function ToolPage() {
         </Fact>
       </dl>
 
-      <Alert>
-        <ShieldAlert aria-hidden="true" />
-        <AlertTitle>Safety note</AlertTitle>
-        <AlertDescription>{tool.safetyNote}</AlertDescription>
-      </Alert>
+      <SetupSection tool={tool} />
 
       <PromptBox key={tool.slug} tool={tool} />
     </article>

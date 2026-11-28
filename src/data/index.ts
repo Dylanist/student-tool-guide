@@ -50,6 +50,19 @@ export interface Guide {
   sources: (string | LinkInfo)[]
 }
 
+/** A short set-up section for tools without a full guide. */
+export interface QuickStart {
+  /** Shown instead of install steps for tools that run in the browser. */
+  noInstall?: string
+  requirements: string[]
+  steps?: Section
+  /** "Follow the official install steps for your system", with a button to this page. */
+  fallback?: LinkInfo
+  note?: string
+  firstTry?: Block[]
+  sources: (string | LinkInfo)[]
+}
+
 export interface Tool {
   slug: string
   name: string
@@ -73,6 +86,7 @@ export interface Tool {
   /** Coding libraries are set up in a project folder instead of installed. */
   library?: boolean
   guide?: string
+  quickStart?: QuickStart
 }
 
 export interface Category {

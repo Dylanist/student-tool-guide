@@ -29,7 +29,7 @@ function Steps({ items }: { items: Item[] }) {
   )
 }
 
-function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <div className="space-y-4">
       {blocks.map((block, index) => (
@@ -68,13 +68,29 @@ function OsTabs({ platforms }: { platforms: Platform[] }) {
   )
 }
 
-function SectionView({ section }: { section: Section }) {
+export function SectionView({ section }: { section: Section }) {
   return (
     <div className="space-y-5">
       {section.blocks && <Blocks blocks={section.blocks} />}
       {section.platforms && <OsTabs platforms={section.platforms} />}
       {section.after && <Blocks blocks={section.after} />}
     </div>
+  )
+}
+
+export function SourceList({ sources }: { sources: Guide["sources"] }) {
+  return (
+    <ul className="list-disc space-y-1 pl-5">
+      {sources.map((source) => (
+        <li key={typeof source === "string" ? source : source.url}>
+          {typeof source === "string" ? (
+            <RichText text={source} />
+          ) : (
+            <OutLink href={source.url}>{source.label}</OutLink>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -168,17 +184,7 @@ export function GuideView({ guide }: { guide: Guide }) {
         <h2 id="source-heading" className="text-lg font-semibold">
           Source
         </h2>
-        <ul className="list-disc space-y-1 pl-5">
-          {guide.sources.map((source) => (
-            <li key={typeof source === "string" ? source : source.url}>
-              {typeof source === "string" ? (
-                <RichText text={source} />
-              ) : (
-                <OutLink href={source.url}>{source.label}</OutLink>
-              )}
-            </li>
-          ))}
-        </ul>
+        <SourceList sources={guide.sources} />
       </section>
     </div>
   )
