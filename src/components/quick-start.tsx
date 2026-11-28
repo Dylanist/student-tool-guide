@@ -41,8 +41,6 @@ function QuickStartBody({ tool, quickStart }: { tool: Tool; quickStart: QuickSta
       <div className="space-y-2">
         <h3 className="font-semibold">How to get it</h3>
         {quickStart.noInstall && <p className="font-medium">{quickStart.noInstall}</p>}
-        {quickStart.steps && <SectionView section={quickStart.steps} />}
-        {quickStart.note && <p>{quickStart.note}</p>}
         {quickStart.fallback && (
           <div className="space-y-2">
             <p>Follow the official install steps for your system.</p>
@@ -59,6 +57,9 @@ function QuickStartBody({ tool, quickStart }: { tool: Tool; quickStart: QuickSta
             </Button>
           </div>
         )}
+        {quickStart.stepsIntro && <p className="pt-2 font-medium">{quickStart.stepsIntro}</p>}
+        {quickStart.steps && <SectionView section={quickStart.steps} />}
+        {quickStart.note && <p>{quickStart.note}</p>}
       </div>
 
       {quickStart.firstTry && (

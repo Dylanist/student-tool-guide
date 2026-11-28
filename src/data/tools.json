@@ -186,7 +186,7 @@
       "officialLink": "https://github.com/TriliumNext/Trilium",
       "quickStart": {
         "requirements": [
-          "Windows, macOS or Linux for the desktop app (Trilium README).",
+          "Windows 11, macOS or Linux. The Trilium system requirements page says \"Windows 11 is officially supported.\" and \"Minimum supported operating system: macOS Ventura\" (checked on 28 November 2026).",
           "A server is optional, and only needed for sync."
         ],
         "steps": {
@@ -207,7 +207,14 @@
           ],
           "after": [
             {
-              "text": "On Linux, the Trilium README says to use your distribution's own package if it has one."
+              "text": "On Linux, Trilium is also on Flathub. This command installs it from a terminal:",
+              "code": {
+                "lang": "bash",
+                "text": "flatpak install flathub org.triliumnotes.Trilium"
+              }
+            },
+            {
+              "text": "The Trilium README also says to use your Linux distribution's own package if it has one."
             }
           ]
         },
@@ -262,19 +269,64 @@
           "LaTeX, but only for some PDF exports."
         ],
         "steps": {
-          "blocks": [
+          "platforms": [
             {
-              "list": [
+              "os": "Windows",
+              "blocks": [
                 {
-                  "text": "Open the official download page: https://www.zettlr.com/download/"
+                  "text": "This command installs Zettlr with WinGet, the Windows package manager:",
+                  "code": {
+                    "lang": "powershell",
+                    "text": "winget install -e --id Zettlr.Zettlr"
+                  }
                 },
                 {
-                  "text": "Download the latest release for your system."
-                },
-                {
-                  "text": "Install it as you would any other app."
+                  "text": "The Zettlr download page says the WinGet entry for Zettlr is not managed by the Zettlr team."
                 }
               ]
+            },
+            {
+              "os": "macOS",
+              "blocks": [
+                {
+                  "text": "Make sure Homebrew is installed. Then this command installs Zettlr:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "brew install --cask Zettlr"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "Linux",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "Flatpak must be installed. This command installs Zettlr from Flathub:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "flatpak install flathub com.zettlr.Zettlr"
+                      }
+                    },
+                    {
+                      "text": "This command starts Zettlr:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "flatpak run com.zettlr.Zettlr"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "text": "The Zettlr download page says the Flathub version needs a few extra setup steps. Read them on that page."
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "Or download the installer from the official download page and install it as you would any other app: https://www.zettlr.com/download/"
             }
           ]
         },
@@ -363,6 +415,39 @@
                 }
               ]
             }
+          ],
+          "after": [
+            {
+              "text": "For the full setup, which runs a small web server on your computer:"
+            },
+            {
+              "list": [
+                {
+                  "text": "This command downloads reveal.js:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "git clone https://github.com/hakimel/reveal.js.git"
+                  }
+                },
+                {
+                  "text": "This command moves into the folder and installs what it needs:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "cd reveal.js && npm install"
+                  }
+                },
+                {
+                  "text": "This command starts the web server:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "npm start"
+                  }
+                },
+                {
+                  "text": "Open http://localhost:8000 to view your presentation."
+                }
+              ]
+            }
           ]
         },
         "sources": [
@@ -391,11 +476,74 @@
       "officialLink": "https://github.com/presenton/presenton",
       "quickStart": {
         "requirements": [
-          "Mac, Windows or Linux for the desktop app. The Presenton README says: \"Download Desktop App (Mac, Windows & Linux)\"."
+          "Mac, Windows or Linux for the desktop app. The Presenton README says: \"Download Desktop App (Mac, Windows & Linux)\".",
+          "Docker, but only if you use the Docker option."
         ],
         "fallback": {
           "label": "Presenton download page",
           "url": "https://presenton.ai/download"
+        },
+        "stepsIntro": "Or run Presenton with Docker:",
+        "steps": {
+          "platforms": [
+            {
+              "os": "Windows",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "In PowerShell, this command starts Presenton:",
+                      "code": {
+                        "lang": "powershell",
+                        "text": "docker run -it --name presenton -p 5001:80 -v \"${PWD}\\app_data:/app_data\" ghcr.io/presenton/presenton:latest"
+                      }
+                    },
+                    {
+                      "text": "Open http://localhost:5001 in your browser to use Presenton."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "os": "macOS",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "In Terminal, this command starts Presenton:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "docker run -it --name presenton -p 5001:80 -v \"./app_data:/app_data\" ghcr.io/presenton/presenton:latest"
+                      }
+                    },
+                    {
+                      "text": "Open http://localhost:5001 in your browser to use Presenton."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "os": "Linux",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "In Terminal, this command starts Presenton:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "docker run -it --name presenton -p 5001:80 -v \"./app_data:/app_data\" ghcr.io/presenton/presenton:latest"
+                      }
+                    },
+                    {
+                      "text": "Open http://localhost:5001 in your browser to use Presenton."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "sources": [
           "Presenton README: https://github.com/presenton/presenton",
@@ -439,6 +587,15 @@
                 }
               ]
             }
+          ],
+          "after": [
+            {
+              "text": "Or, if you have Git, these commands download impress.js with its plugins and move into its folder:",
+              "code": {
+                "lang": "bash",
+                "text": "git clone --recursive https://github.com/impress/impress.js.git\ncd impress.js"
+              }
+            }
           ]
         },
         "sources": [
@@ -468,15 +625,56 @@
       "quickStart": {
         "requirements": [
           "Some experience with Python or Docker. The PatZilla README says setup \"is quite easy if you are familiar with Python or Docker.\"",
-          "Patent-data services, which you set up yourself."
+          "Git and Docker. The PatZilla Docker install page uses both.",
+          "Credentials for the EPO OPS patent service. The install page says you need to set them before you start PatZilla."
         ],
-        "fallback": {
-          "label": "PatZilla install docs",
-          "url": "https://patzilla.readthedocs.io/install/"
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal. These commands download PatZilla and move into its Docker folder:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "git clone https://github.com/ip-tools/patzilla\ncd patzilla/docker"
+                  }
+                },
+                {
+                  "text": "This command builds the Docker image:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker build --tag local/patzilla ."
+                  }
+                },
+                {
+                  "text": "This command makes a configuration file called `patzilla.ini`:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker run --rm -it local/patzilla patzilla make-config production --flavor=docker-compose > patzilla.ini"
+                  }
+                },
+                {
+                  "text": "Edit `patzilla.ini` before you start PatZilla. You need to set credentials for the OPS service."
+                },
+                {
+                  "text": "This command starts PatZilla:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker compose up"
+                  }
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "Then open http://localhost:6543/navigator/ in your browser."
+            }
+          ]
         },
         "sources": [
           "PatZilla README: https://github.com/ip-tools/patzilla",
-          "PatZilla install docs: https://patzilla.readthedocs.io/install/"
+          "PatZilla Docker install page: https://patzilla.readthedocs.io/install/docker.html"
         ]
       }
     },
@@ -543,11 +741,58 @@
       "officialLink": "https://github.com/JabRef/jabref",
       "quickStart": {
         "requirements": [
-          "A computer for the desktop app. The browser extension is optional."
+          "Windows, macOS or Linux. The JabRef installation guide offers an installer for each system.",
+          "The browser extension is optional."
         ],
-        "fallback": {
-          "label": "JabRef installation guide",
-          "url": "https://docs.jabref.org/installation"
+        "steps": {
+          "platforms": [
+            {
+              "os": "Windows",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "Download the installer for your system from https://www.jabref.org/, run it and follow the on-screen instructions."
+                    }
+                  ]
+                },
+                {
+                  "text": "If you use the Chocolatey package manager, this command gets the latest version instead:",
+                  "code": {
+                    "lang": "powershell",
+                    "text": "choco install jabref"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "macOS",
+              "blocks": [
+                {
+                  "list": [
+                    {
+                      "text": "Download the installer for your system from https://www.jabref.org/, run it and follow the on-screen instructions."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "os": "Linux",
+              "blocks": [
+                {
+                  "text": "On Ubuntu, this command gets the latest stable version from Snapcraft:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "snap install jabref"
+                  }
+                },
+                {
+                  "text": "On other Linux systems, download the installer from https://www.jabref.org/."
+                }
+              ]
+            }
+          ]
         },
         "sources": [
           "JabRef README: https://github.com/JabRef/jabref",
@@ -706,10 +951,42 @@
           "Docker and Docker Compose. The Paperless-ngx setup docs say: \"Docker and Docker Compose must be installed.\"",
           "Storage, an account and an OCR language to set up."
         ],
-        "fallback": {
-          "label": "Paperless-ngx setup docs",
-          "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/setup.md"
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Go to the /docker/compose folder on the project page. Download one docker-compose file for your database and save it as `docker-compose.yml`. The docs recommend PostgreSQL for new installs: https://github.com/paperless-ngx/paperless-ngx/tree/main/docker/compose"
+                },
+                {
+                  "text": "Download `docker-compose.env` and `.env` into the same folder."
+                },
+                {
+                  "text": "Change the folder paths in `docker-compose.yml` and the options in `docker-compose.env` if you need to. The setup docs explain each one."
+                },
+                {
+                  "text": "Open a terminal in that folder. This command downloads the Paperless-ngx image:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker compose pull"
+                  }
+                },
+                {
+                  "text": "This command creates and starts the containers:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker compose up -d"
+                  }
+                }
+              ]
+            }
+          ]
         },
+        "firstTry": [
+          {
+            "text": "Open http://127.0.0.1:8000 in your browser. The first time, it asks you to create a superuser account."
+          }
+        ],
         "sources": [
           "Paperless-ngx README: https://github.com/paperless-ngx/paperless-ngx",
           "Paperless-ngx setup docs: https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/setup.md"
@@ -943,11 +1220,24 @@
         "requirements": [
           "Windows or Linux: the GPT4All README says these builds \"require Intel Core i3 2nd Gen / AMD Bulldozer, or better.\"",
           "macOS: the README says \"The macOS build requires Monterey 12.6 or newer.\"",
-          "No special graphics card is needed."
+          "No special graphics card is needed.",
+          "Python, but only for the Python package."
         ],
         "fallback": {
           "label": "GPT4All quickstart",
           "url": "https://docs.gpt4all.io/gpt4all_desktop/quickstart.html"
+        },
+        "stepsIntro": "If you write Python, you can also use GPT4All from your own code:",
+        "steps": {
+          "blocks": [
+            {
+              "text": "This command installs the GPT4All Python package:",
+              "code": {
+                "lang": "bash",
+                "text": "pip install gpt4all"
+              }
+            }
+          ]
         },
         "firstTry": [
           {
@@ -982,16 +1272,57 @@
       "quickStart": {
         "requirements": [
           "A computer you can set up a web app on. The LibreChat docs say: \"It is a self-hosted web app, not a desktop installer.\"",
-          "Docker Compose (recommended).",
+          "Git and Docker. The LibreChat Docker page lists both and recommends Docker Desktop for most users.",
+          "Enough memory. The same page says: \"LibreChat's containers need at least 1 GiB of RAM and 1 vCPU\" (checked on 28 November 2026).",
           "API keys or credentials for the AI services you want to use."
         ],
-        "fallback": {
-          "label": "LibreChat local installation docs",
-          "url": "https://www.librechat.ai/docs/local"
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open a terminal. These commands download LibreChat and move into its folder:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "git clone https://github.com/LibreChat-AI/LibreChat.git\ncd LibreChat"
+                  }
+                },
+                {
+                  "text": "This command makes your settings file from the example:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "cp .env.example .env"
+                  }
+                },
+                {
+                  "text": "On Windows, if `cp` is not available, use this command instead:",
+                  "code": {
+                    "lang": "powershell",
+                    "text": "copy .env.example .env"
+                  }
+                },
+                {
+                  "text": "This command starts LibreChat. The first start can take a few minutes:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "docker compose up -d"
+                  }
+                },
+                {
+                  "text": "Open http://localhost:3080 in your browser."
+                }
+              ]
+            }
+          ]
         },
+        "firstTry": [
+          {
+            "text": "Click Sign up to create your account. The first account you create becomes the admin account."
+          }
+        ],
         "sources": [
           "LibreChat README: https://github.com/danny-avila/LibreChat",
-          "LibreChat local installation docs: https://www.librechat.ai/docs/local"
+          "LibreChat Docker install page: https://www.librechat.ai/docs/local/docker"
         ]
       }
     },
@@ -1043,6 +1374,18 @@
                   "text": "Then open http://localhost:8080 in your browser."
                 }
               ]
+            }
+          ],
+          "after": [
+            {
+              "text": "Or, if you have Docker, this command starts Open WebUI instead:",
+              "code": {
+                "lang": "bash",
+                "text": "docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main"
+              }
+            },
+            {
+              "text": "Then open http://localhost:3000 in your browser."
             }
           ]
         },
@@ -1143,10 +1486,84 @@
           "Windows, macOS or Linux (KeePassXC README).",
           "The browser extension is optional."
         ],
-        "fallback": {
-          "label": "KeePassXC download page",
-          "url": "https://keepassxc.org/download"
+        "steps": {
+          "platforms": [
+            {
+              "os": "Windows",
+              "blocks": [
+                {
+                  "text": "This command installs KeePassXC with the Windows Package Manager:",
+                  "code": {
+                    "lang": "powershell",
+                    "text": "winget install -e --id KeePassXCTeam.KeePassXC"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "macOS",
+              "blocks": [
+                {
+                  "text": "If you use Homebrew, this command installs KeePassXC:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "brew install --cask keepassxc"
+                  }
+                }
+              ]
+            },
+            {
+              "os": "Linux",
+              "blocks": [
+                {
+                  "text": "The KeePassXC download page recommends Flatpak."
+                },
+                {
+                  "list": [
+                    {
+                      "text": "This command adds the Flathub source:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
+                      }
+                    },
+                    {
+                      "text": "This command installs KeePassXC:",
+                      "code": {
+                        "lang": "bash",
+                        "text": "flatpak install --user flathub org.keepassxc.KeePassXC"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "text": "Or, on Ubuntu or Debian, this command installs your distribution's package:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "sudo apt install keepassxc"
+                  }
+                },
+                {
+                  "text": "On Fedora, use this command:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "sudo dnf install keepassxc"
+                  }
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "Or download KeePassXC from the official download page: https://keepassxc.org/download"
+            }
+          ]
         },
+        "firstTry": [
+          {
+            "text": "Follow the KeePassXC QuickStart Guide to make your first password database: https://keepassxc.org/docs/KeePassXC_GettingStarted.html"
+          }
+        ],
         "sources": [
           "KeePassXC README: https://github.com/keepassxreboot/keepassxc",
           "KeePassXC download page: https://keepassxc.org/download",
@@ -1176,9 +1593,41 @@
         "requirements": [
           "A web browser for the extension and a phone for the mobile app. The desktop app is optional."
         ],
-        "fallback": {
-          "label": "Bitwarden download page",
-          "url": "https://bitwarden.com/download/"
+        "steps": {
+          "blocks": [
+            {
+              "list": [
+                {
+                  "text": "Open the Bitwarden download page: https://bitwarden.com/download/"
+                },
+                {
+                  "text": "Install the Bitwarden browser extension into your web browser."
+                },
+                {
+                  "text": "Get the mobile app from the App Store or Google Play."
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "The desktop app is optional. The download page gives these commands for it:"
+            },
+            {
+              "text": "On a Mac with Homebrew, this command installs the desktop app:",
+              "code": {
+                "lang": "bash",
+                "text": "brew install bitwarden"
+              }
+            },
+            {
+              "text": "On Windows with the Chocolatey package manager, this command installs it:",
+              "code": {
+                "lang": "powershell",
+                "text": "choco install bitwarden"
+              }
+            }
+          ]
         },
         "sources": [
           "Bitwarden clients on GitHub: https://github.com/bitwarden/clients",
@@ -1437,6 +1886,13 @@
               "list": [
                 {
                   "text": "Install Graphviz from its official download page: https://graphviz.gitlab.io/download/"
+                },
+                {
+                  "text": "If you use Homebrew on a Mac, the Diagrams README gives this command to install Graphviz instead:",
+                  "code": {
+                    "lang": "bash",
+                    "text": "brew install graphviz"
+                  }
                 },
                 {
                   "text": "This command installs Diagrams with pip:",

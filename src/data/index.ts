@@ -55,9 +55,11 @@ export interface QuickStart {
   /** Shown instead of install steps for tools that run in the browser. */
   noInstall?: string
   requirements: string[]
-  steps?: Section
   /** "Follow the official install steps for your system", with a button to this page. */
   fallback?: LinkInfo
+  /** A short line shown before the steps, for example "Or run it with Docker:". */
+  stepsIntro?: string
+  steps?: Section
   note?: string
   firstTry?: Block[]
   sources: (string | LinkInfo)[]
