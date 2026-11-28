@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
+import { checkedOn, formatMonth } from "@/data"
 import { cn } from "@/lib/utils"
 
 function navClass({ isActive }: { isActive: boolean }) {
@@ -48,10 +49,17 @@ function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-4xl px-4 pb-6">
       <Separator className="mb-4" />
-      <p className="text-sm text-muted-foreground">
-        Every link goes to a tool's official repo or site. Check the official page
-        before you install anything.
-      </p>
+      <div className="space-y-2 text-sm text-muted-foreground">
+        <p data-testid="checked-on">
+          I last checked every tool in {formatMonth(checkedOn)}. A tool counts as maintained if
+          it was updated in the 12 months before that check. Check the official page for the
+          newest version.
+        </p>
+        <p>
+          Every link goes to a tool's official repo or site. Check the official page before you
+          install anything.
+        </p>
+      </div>
     </footer>
   )
 }

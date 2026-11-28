@@ -96,7 +96,15 @@ export interface Category {
   name: string
 }
 
-const site = data as unknown as { categories: Category[]; tools: Tool[]; guides: Guide[] }
+const site = data as unknown as {
+  checkedOn: string
+  categories: Category[]
+  tools: Tool[]
+  guides: Guide[]
+}
+
+/** The month every tool was last checked, written as YYYY-MM. Change it in tools.json only. */
+export const checkedOn = site.checkedOn
 
 export const tools = site.tools
 
@@ -129,6 +137,32 @@ const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep
 export function formatDate(isoDate: string) {
   const [year, month, day] = isoDate.split("-")
   return `${day} ${monthNames[Number(month) - 1]} ${year}`
+}
+
+const fullMonthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+]
+
+/** "2026-11" becomes "November 2026". */
+export function formatMonth(isoMonth: string) {
+  const [year, month] = isoMonth.split("-")
+  return `${fullMonthNames[Number(month) - 1]} ${year}`
+}
+
+const monthNumber = (isoDate: string) => {
+  const [year, month] = isoDate.split("-").map(Number)
+  return year * 12 + month
+}
+
+/**
+ * True when the last update falls in the 12 months before the check month
+ * (counted from checkedOn, not from today). Tools without a clear date return false.
+ */
+export function updatedWithin12Months(tool: Tool) {
+  if (!tool.lastUpdate) return false
+  const gap = monthNumber(checkedOn) - monthNumber(tool.lastUpdate)
+  return gap >= 0 && gap <= 12
 }
 
 export const labelText: Record<Label, string> = {

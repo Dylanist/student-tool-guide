@@ -1,17 +1,19 @@
 import { useState, type FormEvent, type ReactNode } from "react"
+import { ShieldAlert } from "lucide-react"
 import { Link, useNavigate } from "react-router-dom"
 
-import { LabelChip } from "@/components/labels"
+import { CategoryIcon } from "@/components/category-icon"
+import { LabelChip, LicenceInfo, UpdatedChip } from "@/components/labels"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { categories, getToolsInCategory, tools } from "@/data"
 
-function LabelRow({ label, children }: { label: ReactNode; children: ReactNode }) {
+function LegendRow({ chip, children }: { chip: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid gap-1 sm:grid-cols-[13rem_1fr] sm:items-center">
-      <dt>{label}</dt>
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <dt className="flex items-center">{chip}</dt>
       <dd className="text-muted-foreground">{children}</dd>
     </div>
   )
@@ -28,11 +30,59 @@ export function HomePage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
+    <div className="space-y-6">
+      <div className="space-y-1">
         <h1 className="text-2xl font-semibold">Student tool guide</h1>
         <p>Free and open-source tools for students, explained in plain English.</p>
       </div>
+
+      <section aria-labelledby="labels-heading" className="space-y-3 rounded-xl border bg-muted/40 p-4">
+        <h2 id="labels-heading" className="font-semibold">
+          How to read a tool card
+        </h2>
+        <div className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          <div className="space-y-2">
+            <dl className="space-y-2">
+              <LegendRow chip={<LabelChip label="keep" />}>The tool passed my checks.</LegendRow>
+              <LegendRow chip={<LabelChip label="caution" />}>
+                Useful, but it has a catch. Read its safety note first.
+              </LegendRow>
+            </dl>
+            <p className="flex items-start gap-2 font-medium">
+              <ShieldAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              Keep means the tool passed my checks. I cannot read the code, so it is not a safety
+              guarantee.
+            </p>
+          </div>
+          <dl className="space-y-2">
+            <LegendRow
+              chip={
+                <>
+                  <Badge className="h-6 border-transparent bg-label-open px-2.5 text-foreground">
+                    Green licence
+                  </Badge>
+                  <LicenceInfo />
+                </>
+              }
+            >
+              An open-source licence.
+            </LegendRow>
+            <LegendRow
+              chip={
+                <Badge className="h-6 border-transparent bg-label-paid px-2.5 text-foreground">
+                  Blue licence
+                </Badge>
+              }
+            >
+              Free to start, but it has paid features or a company licence.
+            </LegendRow>
+            <LegendRow chip={<UpdatedChip />}>Updated in the 12 months before my last check.</LegendRow>
+            <LegendRow chip={<span className="font-medium">Free alternative to</span>}>
+              A paid tool that this free tool can replace.
+            </LegendRow>
+          </dl>
+        </div>
+      </section>
 
       <form role="search" onSubmit={search} className="space-y-1.5">
         <label htmlFor="home-search" className="text-sm font-medium">
@@ -68,9 +118,12 @@ export function HomePage() {
               >
                 <Card size="sm" className="h-full transition-colors hover:bg-muted/50">
                   <CardHeader>
-                    <CardTitle>
-                      {category.name}{" "}
-                      <span className="font-normal text-muted-foreground">({items.length})</span>
+                    <CardTitle className="flex items-center gap-2">
+                      <CategoryIcon slug={category.slug} />
+                      <span>
+                        {category.name}{" "}
+                        <span className="font-normal text-muted-foreground">({items.length})</span>
+                      </span>
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="text-sm text-muted-foreground">
@@ -81,40 +134,6 @@ export function HomePage() {
             )
           })}
         </div>
-      </section>
-
-      <section aria-labelledby="labels-heading">
-        <Card size="sm" className="bg-muted/40">
-          <CardHeader>
-            <CardTitle>
-              <h2 id="labels-heading">How to read a tool card</h2>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="space-y-2 text-sm">
-              <LabelRow label={<LabelChip label="keep" />}>The tool passed my checks.</LabelRow>
-              <LabelRow label={<LabelChip label="caution" />}>
-                Useful, but it has a catch. Read its safety note first.
-              </LabelRow>
-              <LabelRow
-                label={<Badge className="h-6 border-transparent bg-label-open px-2.5 text-foreground">Green licence</Badge>}
-              >
-                An open-source licence.
-              </LabelRow>
-              <LabelRow
-                label={<Badge className="h-6 border-transparent bg-label-paid px-2.5 text-foreground">Blue licence</Badge>}
-              >
-                Free to start, but it has paid features or a company licence.
-              </LabelRow>
-              <LabelRow label={<Badge variant="secondary" className="h-6 px-2.5">Last update</Badge>}>
-                The date of the tool's latest update that I found.
-              </LabelRow>
-              <LabelRow label={<span className="font-medium">Free alternative to</span>}>
-                A paid tool that this free tool can replace.
-              </LabelRow>
-            </dl>
-          </CardContent>
-        </Card>
       </section>
     </div>
   )

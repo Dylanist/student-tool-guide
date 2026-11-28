@@ -2,11 +2,11 @@ import type { ReactNode } from "react"
 import { BookOpen, Link2 } from "lucide-react"
 import { Link, useParams } from "react-router-dom"
 
-import { GitHubMark, LabelChip, LastUpdateChip, LicenceBadge, OutLink } from "@/components/labels"
+import { GitHubMark, LabelChip, LicenceWithInfo, OutLink, UpdatedChip } from "@/components/labels"
 import { PromptBox } from "@/components/prompt-box"
 import { SetupSection } from "@/components/quick-start"
 import { Button } from "@/components/ui/button"
-import { getCategory, getTool } from "@/data"
+import { formatDate, getCategory, getTool, updatedWithin12Months } from "@/data"
 import { NotFoundPage } from "@/pages/not-found"
 
 function Fact({ term, children }: { term: string; children: ReactNode }) {
@@ -40,9 +40,12 @@ export function ToolPage() {
         <p>{tool.description}</p>
         <div className="flex flex-wrap items-center gap-1.5">
           <LabelChip label={tool.label} />
-          <LicenceBadge tool={tool} />
-          {tool.lastUpdate && <LastUpdateChip date={tool.lastUpdate} />}
+          <LicenceWithInfo tool={tool} />
+          {updatedWithin12Months(tool) && <UpdatedChip />}
         </div>
+        {tool.lastUpdate && (
+          <p className="text-xs text-muted-foreground">Last update: {formatDate(tool.lastUpdate)}</p>
+        )}
         {tool.replaces && (
           <p className="w-fit rounded-lg border bg-muted/40 px-3 py-1.5 text-sm">
             Free alternative to <span className="font-medium">{tool.replaces}</span>

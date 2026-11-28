@@ -1,9 +1,11 @@
 import type { ReactNode } from "react"
-import { ExternalLink, TriangleAlert } from "lucide-react"
+import { CalendarCheck, ExternalLink, Info, TriangleAlert } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { Badge } from "@/components/ui/badge"
-import { formatDate, labelText, type Label, type Tool } from "@/data"
+import { Button } from "@/components/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { labelText, type Label, type Tool } from "@/data"
 import { cn } from "@/lib/utils"
 
 /** The GitHub mark, from GitHub's own Octicons set. */
@@ -50,10 +52,49 @@ export function LicenceBadge({ tool }: { tool: Pick<Tool, "licence" | "licenceCo
   )
 }
 
-export function LastUpdateChip({ date }: { date: string }) {
+/**
+ * A small info button that explains what a licence is. It opens on click, on tap
+ * and from the keyboard (Enter or Space), and links to the Explainer.
+ */
+export function LicenceInfo({ className }: { className?: string }) {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Licence help"
+          className={cn("size-7 rounded-full text-muted-foreground hover:text-foreground", className)}
+        >
+          <Info aria-hidden="true" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent side="top" className="w-64">
+        <p>Licence: the creator's rules for how you can use this tool.</p>
+        <Link to="/learn?section=licence" className="w-fit font-medium underline underline-offset-4">
+          What is a licence?
+        </Link>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/** The licence badge with its info button next to it. */
+export function LicenceWithInfo({ tool }: { tool: Pick<Tool, "licence" | "licenceColour"> }) {
+  return (
+    <span className="inline-flex items-center gap-0.5">
+      <LicenceBadge tool={tool} />
+      <LicenceInfo className="relative z-10" />
+    </span>
+  )
+}
+
+export function UpdatedChip() {
   return (
     <Badge variant="secondary" className="h-6 px-2.5">
-      Last update {formatDate(date)}
+      <CalendarCheck aria-hidden="true" />
+      Updated within 12 months
     </Badge>
   )
 }

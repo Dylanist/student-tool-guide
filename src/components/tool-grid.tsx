@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom"
 
-import { LabelChip, LastUpdateChip, LicenceBadge } from "@/components/labels"
+import { LabelChip, LicenceWithInfo, UpdatedChip } from "@/components/labels"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { HoverEffect } from "@/components/ui/card-hover-effect"
-import type { Tool } from "@/data"
+import { updatedWithin12Months, type Tool } from "@/data"
 
 function ToolCard({ tool }: { tool: Tool }) {
   return (
@@ -23,8 +23,8 @@ function ToolCard({ tool }: { tool: Tool }) {
         <p>{tool.description}</p>
         <div className="flex flex-wrap gap-1.5">
           <LabelChip label={tool.label} className="relative z-10" />
-          <LicenceBadge tool={tool} />
-          {tool.lastUpdate && <LastUpdateChip date={tool.lastUpdate} />}
+          <LicenceWithInfo tool={tool} />
+          {updatedWithin12Months(tool) && <UpdatedChip />}
         </div>
         {tool.replaces && <p className="text-muted-foreground">Free alternative to {tool.replaces}</p>}
       </CardContent>
