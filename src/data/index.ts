@@ -170,8 +170,6 @@ export const labelText: Record<Label, string> = {
   caution: "Use with caution",
 }
 
-// ---------- Search ----------
-
 const words = (text: string) => text.toLowerCase().match(/[a-z0-9]+/g) ?? []
 const stem = (word: string) => (word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word)
 
@@ -200,8 +198,6 @@ export function filterTools({ query, category, label, paidOnly }: ToolFilters) {
       (!paidOnly || Boolean(tool.replaces)),
   )
 }
-
-// ---------- Operating system ----------
 
 export const operatingSystems = ["Windows", "macOS", "Linux"] as const
 export type OperatingSystem = (typeof operatingSystems)[number]

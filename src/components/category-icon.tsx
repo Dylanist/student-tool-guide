@@ -2,7 +2,6 @@ import { Bot, Boxes, FolderOpen, NotebookPen, Presentation, Search, ShieldCheck,
 
 import { cn } from "@/lib/utils"
 
-// One simple icon per category, from the lucide-react icons already in the project.
 // A new category without an entry here gets the plain tag icon.
 const icons: Record<string, LucideIcon> = {
   notes: NotebookPen,

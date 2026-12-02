@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
 
-// The Explainer text is final. Keep it word for word.
 const checks = [
   ["Last update.", "I looked for an update within the last 12 months. You can see it on the Releases page or the latest change on the repo."],
   ["Documentation.", "Is there a clear README or guide that explains how to install and use it?"],
